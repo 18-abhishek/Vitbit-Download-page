@@ -7,9 +7,11 @@ interface DownloadSectionProps {
 
 export const DownloadSection: React.FC<DownloadSectionProps> = ({ onDownloadClick }) => {
   const [copied, setCopied] = useState(false);
+  const downloadUrl =
+    'https://github.com/18-abhishek/Vitbit-Download-page/releases/download/v1.0.0/vitbit-v1.0.0.apk';
 
   const handleCopyLink = () => {
-    navigator.clipboard.writeText('https://github.com/vitbit/academic-companion/releases/download/v2.4.0/vitbit-v2.4.0.apk');
+    navigator.clipboard.writeText(downloadUrl);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
   };
@@ -37,12 +39,12 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({ onDownloadClic
                 className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-white hover:bg-sky-50 text-brand-900 font-bold text-sm shadow-md transition-all active:scale-[0.98] whitespace-nowrap cursor-pointer hover:shadow-lg"
               >
                 <Download className="w-4 h-4 flex-shrink-0 text-brand-600 stroke-[2.3]" />
-                <span>Download APK (v2.4.0)</span>
+                <span>Download APK (v1.0.0)</span>
               </button>
 
               <a
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-200 hover:text-white transition underline underline-offset-4"
-                href="https://github.com"
+                href="https://github.com/18-abhishek/Vitbit-Download-page/releases"
                 rel="noopener noreferrer"
                 target="_blank"
               >
@@ -54,9 +56,9 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({ onDownloadClic
             <div className="mt-6 flex items-center gap-4 text-xs text-sky-200/80">
               <span>SHA-256 Verified</span>
               <span>•</span>
-              <span>ARM64 / x86_64</span>
+              <span>ARM64 / Universal</span>
               <span>•</span>
-              <span>Direct Fast Mirror</span>
+              <span>Direct GitHub Mirror</span>
             </div>
           </div>
 

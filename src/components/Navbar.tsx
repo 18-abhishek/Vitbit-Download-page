@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Download, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Download, Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   onDownloadClick: () => void;
@@ -21,17 +21,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onDownloadClick }) => {
               <span className="font-display font-extrabold text-2xl tracking-tight text-brand-900 leading-none">
                 VITBIT
               </span>
-              <span className="bg-brand-50 border border-brand-200 text-brand-700 font-bold text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider">
-                Command Center
-              </span>
             </div>
             <span className="text-[11px] font-semibold text-brand-500 tracking-wide block mt-0.5">
-              Campus Academic Suite
+              Your academics. One place.
             </span>
           </div>
         </a>
 
-        {/* Strictly 3 Navigation Links: Features, Screens, Download */}
+        {/* Navigation Links: Features, Install Guide, Security, Releases */}
         <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
           <a
             href="#features"
@@ -40,16 +37,22 @@ export const Navbar: React.FC<NavbarProps> = ({ onDownloadClick }) => {
             Features
           </a>
           <a
-            href="#screens"
+            href="#install"
             className="hover:text-brand-600 transition-colors whitespace-nowrap py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-600 hover:after:w-full after:transition-all"
           >
-            Screens
+            Install Guide
           </a>
           <a
-            href="#download"
+            href="#security"
             className="hover:text-brand-600 transition-colors whitespace-nowrap py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-600 hover:after:w-full after:transition-all"
           >
-            Download
+            Security
+          </a>
+          <a
+            href="#releases"
+            className="hover:text-brand-600 transition-colors whitespace-nowrap py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-600 hover:after:w-full after:transition-all"
+          >
+            Releases
           </a>
         </nav>
 
@@ -94,18 +97,25 @@ export const Navbar: React.FC<NavbarProps> = ({ onDownloadClick }) => {
             Features
           </a>
           <a
-            href="#screens"
+            href="#install"
             onClick={() => setMobileMenuOpen(false)}
             className="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition"
           >
-            Screens
+            Install Guide
           </a>
           <a
-            href="#download"
+            href="#security"
             onClick={() => setMobileMenuOpen(false)}
             className="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition"
           >
-            Download
+            Security
+          </a>
+          <a
+            href="#releases"
+            onClick={() => setMobileMenuOpen(false)}
+            className="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition"
+          >
+            Releases
           </a>
           <button
             onClick={() => {
@@ -115,7 +125,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onDownloadClick }) => {
             className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-bold shadow-pill mt-1"
           >
             <Download className="w-4 h-4" />
-            <span>Download APK (v2.4.0)</span>
+            <span>Download APK (v1.0.0)</span>
           </button>
         </div>
       )}

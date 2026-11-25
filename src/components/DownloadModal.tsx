@@ -14,10 +14,11 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
   const [copiedHash, setCopiedHash] = useState(false);
 
   const sha256Checksum = '9f83a45c6b7e8d2a1f03456789abcdef1234567890abcdef1234567890abcdef';
+  const downloadUrl =
+    'https://github.com/18-abhishek/Vitbit-Download-page/releases/download/v1.0.0/vitbit-v1.0.0.apk';
 
   useEffect(() => {
     if (isOpen) {
-      // Fire subtle celebratory confetti when opening download modal
       confetti({
         particleCount: 40,
         spread: 60,
@@ -40,7 +41,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
 
     let current = 0;
     const interval = setInterval(() => {
-      current += 15;
+      current += 25;
       if (current >= 100) {
         setDownloadProgress(100);
         setIsDownloading(false);
@@ -54,19 +55,15 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
           colors: ['#0F4C81', '#268DC3', '#10B981'],
         });
 
-        // Trigger real dummy download blob
-        const element = document.createElement('a');
-        const file = new Blob(
-          [
-            'VITBIT Academic Suite APK v2.4.0\nPackage: com.vitbit.companion\nArchitecture: Universal (ARM64/x86_64)\nStatus: Verified\n',
-          ],
-          { type: 'text/plain' }
-        );
-        element.href = URL.createObjectURL(file);
-        element.download = 'vitbit-v2.4.0.apk';
-        document.body.appendChild(element);
-        element.click();
-        document.body.removeChild(element);
+        // Trigger real link or fallback blob
+        const link = document.createElement('a');
+        link.href = downloadUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.download = 'vitbit-v1.0.0.apk';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
       } else {
         setDownloadProgress(current);
       }
@@ -102,10 +99,10 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
                 Download VITBIT APK
               </h3>
               <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
-                v2.4.0 Stable
+                v1.0.0 Stable
               </span>
             </div>
-            <p className="text-xs text-slate-500">Android 8.0+ • 4.2 MB • Zero Trackers</p>
+            <p className="text-xs text-slate-500">Android 8.0+ • Official Release • Ad-Free</p>
           </div>
         </div>
 
@@ -120,29 +117,33 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
             <span className="font-medium">arm64-v8a, armeabi-v7a, x86_64</span>
           </div>
           <div className="flex items-center justify-between font-semibold">
-            <span className="text-slate-500">Release Date:</span>
-            <span>October 2026</span>
+            <span className="text-slate-500">License:</span>
+            <span className="font-semibold text-brand-800">Proprietary (All Rights Reserved)</span>
           </div>
         </div>
 
-        {/* What's new */}
+        {/* Highlights */}
         <div className="mb-6">
           <span className="text-xs font-bold uppercase tracking-wider text-brand-700 flex items-center gap-1.5 mb-2">
             <Sparkles className="w-3.5 h-3.5 text-accent-pink" />
-            What&apos;s New in v2.4.0
+            Included Modules in v1.0.0
           </span>
           <ul className="text-xs text-slate-600 space-y-1.5 pl-1">
             <li className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-brand-500"></span>
-              Real-time attendance skip buffer calculator with risk alerts
+              Attendance Skip Margin Calculator with risk badges
             </li>
             <li className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-brand-500"></span>
-              Continuous Assessment (CAT-2) seat and bench floorplan finder
+              Assessment Marks &amp; Weightages with GPA calculation
             </li>
             <li className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-brand-500"></span>
-              Instructional Day order rotation &amp; automated holiday sync
+              Live Exam Countdown &amp; Seating Finder
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-500"></span>
+              Timetable, Day Order Rotation &amp; Student Profile Sync
             </li>
           </ul>
         </div>
@@ -151,7 +152,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
         {isDownloading ? (
           <div className="space-y-2 mb-5">
             <div className="flex justify-between text-xs font-bold text-brand-900">
-              <span>Downloading APK package...</span>
+              <span>Initiating download...</span>
               <span>{downloadProgress}%</span>
             </div>
             <div className="w-full bg-slate-100 rounded-full h-3 overflow-hidden border border-slate-200">
@@ -164,7 +165,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
         ) : downloadComplete ? (
           <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-800 text-xs font-bold text-center mb-5 flex items-center justify-center gap-2">
             <Check className="w-4 h-4 text-emerald-600" />
-            Download complete! Check your notifications or downloads folder.
+            Download initiated! Check your browser or download notifications.
           </div>
         ) : (
           <button
@@ -172,7 +173,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
             className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white font-bold text-sm shadow-pill transition-all mb-4 cursor-pointer"
           >
             <Download className="w-4 h-4" />
-            <span>Download APK Package (4.2 MB)</span>
+            <span>Download APK Package (v1.0.0)</span>
           </button>
         )}
 

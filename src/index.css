@@ -1,89 +1,55 @@
 @import "tailwindcss";
 
+:root {
+  --radius: 0.625rem;
+  --background: #F4F7FB;
+  --foreground: #0F172A;
+  --card: #FFFFFF;
+  --card-foreground: #0F172A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F172A;
+  --primary: #1D4ED8;
+  --primary-hover: #1E40AF;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EBF1F8;
+  --secondary-foreground: #1E3453;
+  --muted: #EBF1F8;
+  --muted-foreground: #52647A;
+  --accent: #EBF1F8;
+  --accent-foreground: #1E3453;
+  --border: #DCE4EE;
+  --input: #DCE4EE;
+  --ring: #1E3453;
+  --success: #15803D;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+}
+
 @theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-destructive: var(--destructive);
+
   --font-sans: 'Plus Jakarta Sans', sans-serif;
-  --font-display: 'Outfit', sans-serif;
-
-  --color-brand-50: #F0F7FC;
-  --color-brand-100: #E1EFF8;
-  --color-brand-200: #C7E2F2;
-  --color-brand-300: #9ECFE8;
-  --color-brand-400: #5BAED7;
-  --color-brand-500: #268DC3;
-  --color-brand-600: #0F4C81;
-  --color-brand-700: #0B3B64;
-  --color-brand-800: #082D4D;
-  --color-brand-900: #051E34;
-
-  --color-accent-pink: #F43F5E;
-  --color-accent-green: #10B981;
-  --color-accent-amber: #F59E0B;
-  --color-accent-cyan: #0EA5E9;
-  --color-accent-blue: #2563EB;
-
-  --shadow-card: 0 12px 36px -6px rgba(15, 76, 129, 0.08), 0 4px 12px -2px rgba(15, 76, 129, 0.04);
-  --shadow-card-hover: 0 24px 48px -10px rgba(15, 76, 129, 0.16);
-  --shadow-pill: 0 4px 18px 0 rgba(15, 76, 129, 0.28);
-  --shadow-phone-glow: 0 25px 60px -15px rgba(15, 76, 129, 0.35);
 }
 
 body {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  background: radial-gradient(circle at 15% 15%, #d9edf8 0%, #edf5fc 30%, #f7faff 65%, #ffffff 100%);
-  color: #0f273d;
+  background-color: var(--background);
+  color: var(--foreground);
   -webkit-tap-highlight-color: transparent;
-}
-
-.soft-bubble {
-  position: absolute;
-  border-radius: 9999px;
-  pointer-events: none;
-  filter: blur(60px);
-  z-index: 0;
-}
-
-.custom-scrollbar::-webkit-scrollbar {
-  height: 7px;
-  width: 7px;
-}
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(15, 76, 129, 0.05);
-  border-radius: 12px;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #9ecfe8;
-  border-radius: 12px;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #5baed7;
-}
-
-.perspective-stage {
-  perspective: 1600px;
-}
-
-.phone-perspective-left {
-  transform: rotateY(16deg) rotateX(4deg) scale(0.92) translateY(18px);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.phone-perspective-left:hover {
-  transform: rotateY(4deg) scale(0.98) translateY(0px);
-  z-index: 30;
-}
-
-.phone-perspective-center {
-  transform: translateZ(30px) scale(1);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.phone-perspective-center:hover {
-  transform: translateZ(50px) scale(1.03);
-}
-
-.phone-perspective-right {
-  transform: rotateY(-16deg) rotateX(4deg) scale(0.92) translateY(18px);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.phone-perspective-right:hover {
-  transform: rotateY(-4deg) scale(0.98) translateY(0px);
-  z-index: 30;
+  overflow-x: hidden;
 }
