@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VITBIT - Academic Companion &amp; Campus Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Outfit:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Outfit"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#F0F7FC',
+              100: '#E1EFF8',
+              200: '#C7E2F2',
+              300: '#9ECFE8',
+              400: '#5BAED7',
+              500: '#268DC3',
+              600: '#0F4C81',
+              700: '#0B3B64',
+              800: '#082D4D',
+              900: '#051E34',
+            },
+            accent: {
+              pink: '#F43F5E',
+              green: '#10B981',
+              amber: '#F59E0B',
+              cyan: '#0EA5E9',
+              blue: '#2563EB',
+            }
+          },
+          boxShadow: {
+            'card': '0 12px 36px -6px rgba(15, 76, 129, 0.08), 0 4px 12px -2px rgba(15, 76, 129, 0.04)',
+            'card-hover': '0 24px 48px -10px rgba(15, 76, 129, 0.16)',
+            'pill': '0 4px 18px 0 rgba(15, 76, 129, 0.28)',
+            'phone-glow': '0 25px 60px -15px rgba(15, 76, 129, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 15% 15%, #d9edf8 0%, #edf5fc 30%, #f7faff 65%, #ffffff 100%);
+      color: #0f273d;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .soft-bubble {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      filter: blur(60px);
+      z-index: 0;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 7px;
+      width: 7px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(15, 76, 129, 0.05);
+      border-radius: 12px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #9ecfe8;
+      border-radius: 12px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #5baed7;
+    }
+    .perspective-stage {
+      perspective: 1600px;
+    }
+    .phone-perspective-left {
+      transform: rotateY(16deg) rotateX(4deg) scale(0.92) translateY(18px);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .phone-perspective-left:hover {
+      transform: rotateY(4deg) scale(0.98) translateY(0px);
+      z-index: 30;
+    }
+    .phone-perspective-center {
+      transform: translateZ(30px) scale(1);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .phone-perspective-center:hover {
+      transform: translateZ(50px) scale(1.03);
+    }
+    .phone-perspective-right {
+      transform: rotateY(-16deg) rotateX(4deg) scale(0.92) translateY(18px);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .phone-perspective-right:hover {
+      transform: rotateY(-4deg) scale(0.98) translateY(0px);
+      z-index: 30;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative overflow-x-hidden selection:bg-brand-600 selection:text-white">
+<!-- Ambient Organic Backdrop Gradients -->
+<div class="soft-bubble w-[520px] h-[520px] bg-sky-200/40 -top-24 -left-20"></div>
+<div class="soft-bubble w-[640px] h-[640px] bg-blue-200/35 top-[480px] -right-32"></div>
+<div class="soft-bubble w-[700px] h-[700px] bg-brand-100/50 top-[1300px] -left-40"></div>
+<div class="soft-bubble w-[600px] h-[600px] bg-cyan-100/40 bottom-[200px] right-0"></div>
+<!-- 1. NAVBAR: Strictly 3 Links, No Green Status Badge, Single-Line CTA Button -->
+<header class="sticky top-4 z-50 max-w-[1440px] mx-auto px-6 mb-4">
+<div class="bg-white/80 backdrop-blur-xl border border-brand-100/90 rounded-2xl px-6 py-3.5 shadow-sm flex items-center justify-between transition-all">
+<a class="flex items-center gap-3.5 flex-shrink-0" href="#">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 via-brand-700 to-brand-900 flex items-center justify-center text-white shadow-pill font-display font-extrabold text-xl tracking-tight">
+          V
+        </div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-display font-extrabold text-2xl tracking-tight text-brand-900 leading-none">VITBIT</span>
+<span class="bg-brand-50 border border-brand-200 text-brand-700 font-bold text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider">Command Center</span>
+</div>
+<span class="text-[11px] font-semibold text-brand-500 tracking-wide">Campus Academic Suite</span>
+</div>
+</a>
+<!-- Strictly 3 Navigation Links: Features, Screens, Download with whitespace-nowrap -->
+<nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+<a class="hover:text-brand-600 transition whitespace-nowrap" href="#features">Features</a>
+<a class="hover:text-brand-600 transition whitespace-nowrap" href="#screens">Screens</a>
+<a class="hover:text-brand-600 transition whitespace-nowrap" href="#download">Download</a>
+</nav>
+<!-- Clean single-line Download APK button without green status badge -->
+<div class="flex items-center gap-3 flex-shrink-0">
+<a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-pill transition-all active:scale-95 whitespace-nowrap" href="#download">
+<svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewbox="0 0 24 24">
+<path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="whitespace-nowrap">Download APK</span>
+</a>
+</div>
+</div>
+</header>
+<!-- MAIN CONTAINER -->
+<main class="max-w-[1440px] mx-auto px-6 relative z-10 pt-4 pb-20 space-y-20">
+<!-- 2. HERO: Focused Download CTA, Subtle Metadata, Compact Feature Pills, Clean Mockups -->
+<section class="text-center pt-6 pb-4">
+<!-- Status pill -->
+<div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-brand-200 text-brand-800 text-xs font-bold shadow-sm mb-6">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="text-brand-900 font-extrabold">VITBIT Desktop &amp; Mobile v2.4.0</span>
+<span class="text-brand-300">|</span>
+<span class="text-brand-600 font-semibold">Vellore Institute Campus Companion</span>
+</div>
+<h1 class="text-4xl lg:text-6xl font-extrabold font-display text-brand-900 tracking-tight leading-[1.12] max-w-4xl mx-auto mb-4">
+        Master Your Grades, Attendance &amp; Exams with Complete Clarity.
+      </h1>
+<p class="text-base lg:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed mb-8">
+        The ultimate laptop and mobile academic cockpit built specifically for students. Calculate class skip margins, track CAT weightages, search exam seating, and sync calendar timetables in real time.
+      </p>
+<!-- Centered Primary Download Button & Metadata Line -->
+<div class="flex flex-col items-center justify-center gap-3 mb-6">
+<a class="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white font-bold text-base shadow-pill transition-all whitespace-nowrap" href="#download">
+<svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewbox="0 0 24 24">
+<path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Download APK — v2.4.0</span>
+</a>
+<p class="text-xs font-semibold text-slate-500 tracking-wide">
+          Android 8.0+  •  4.2 MB  •  Ad-Free  •  Open Source
+        </p>
+</div>
+<!-- Compact Elegant Highlight Pill Bar (Replaces fake student stat cards) -->
+<div class="inline-flex flex-wrap items-center justify-center gap-3 px-5 py-2.5 rounded-full bg-white/80 backdrop-blur border border-brand-200/80 shadow-sm text-xs font-semibold text-brand-900 mb-12">
+<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>Offline-First</span>
+<span class="text-brand-300">•</span>
+<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Zero Ads</span>
+<span class="text-brand-300">•</span>
+<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>Direct Sync</span>
+<span class="text-brand-300">•</span>
+<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-accent-pink"></span>Lightweight APK</span>
+</div>
+<!-- 3-PHONE PERSPECTIVE CASCADE SHOWCASE (Floating pill labels removed cleanly) -->
+<div class="relative perspective-stage max-w-5xl mx-auto pt-4 pb-6">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center justify-items-center">
+<!-- LEFT PHONE: Attendance -->
+<div class="phone-perspective-left w-full max-w-[290px] relative z-10 cursor-pointer">
+<div class="rounded-[36px] p-2 bg-gradient-to-b from-brand-700 via-brand-800 to-slate-900 shadow-phone-glow">
+<div class="w-16 h-1 bg-white/25 rounded-full mx-auto mb-1.5"></div>
+<div class="rounded-[28px] overflow-hidden bg-white border border-brand-900/30">
+<img alt="Attendance Margin Dashboard" class="w-full h-auto block select-none" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrmjJ42NIoGIgrzDfjSWTNfxP3kuB4Edmg5h_xJoH63R67Tj7-7wEsVMnq-Qsy8Jw18QUh9_OZnwz-lwxA_Ccm22EJnfccxyr7_OsKTxGcsuoE09zqbwsBpEPh5TzJwhGVyXDvehYH6m67F9bzoJcROCqeZuWXDktiYNVG3DYmztnMxPSjglbiLLizgHIw7Ao8vJE4wGXShH8CldnZUGUSN8J4XzzBrzNqIM696sihN7A8cwwe7VjdCg"/>
+</div>
+</div>
+</div>
+<!-- CENTER PHONE: Grades & CGPA -->
+<div class="phone-perspective-center w-full max-w-[320px] relative z-20 cursor-pointer">
+<div class="rounded-[40px] p-2.5 bg-gradient-to-b from-brand-600 via-brand-700 to-brand-900 shadow-2xl ring-4 ring-brand-300/40">
+<div class="w-20 h-1.5 bg-white/30 rounded-full mx-auto mb-2"></div>
+<div class="rounded-[30px] overflow-hidden bg-white border border-brand-900/40 shadow-inner">
+<img alt="Grades and CGPA Summary" class="w-full h-auto block select-none" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3VceLtgC2ud0_itJR6Sq7-VjeZ1Z0BYp70qzOeleVBSxkGcBMxCJMiibspe3KBMJlDBg5LtMkEg3Ib7T-TWCvIRfd-QxQ0elmMg7zjrQMSwSU7LISnLwtFmmYcTxbHUmBbqG9Cv8sbQu1ZwG-fokn06GBru0L6K15_tDYutJrPfI4gRoXu9vAOgr2wvdqRMLL0ls-p24EJqgzokiICC906WP94xvZ_-21haOkn8exv7XKDJ7GBukyLw"/>
+</div>
+</div>
+</div>
+<!-- RIGHT PHONE: Exams & Seating -->
+<div class="phone-perspective-right w-full max-w-[290px] relative z-10 cursor-pointer">
+<div class="rounded-[36px] p-2 bg-gradient-to-b from-brand-700 via-brand-800 to-slate-900 shadow-phone-glow">
+<div class="w-16 h-1 bg-white/25 rounded-full mx-auto mb-1.5"></div>
+<div class="rounded-[28px] overflow-hidden bg-white border border-brand-900/30">
+<img alt="Exam Hall Seating Schedule" class="w-full h-auto block select-none" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKELFX0qhgxW97jofdF3HAO8_OHdl0zZzes5DCdWZRHDg9UuacqYj8cGXiCHEvlkri9DejAkDub3JL0qVd24e5BWaupqImfrwfSewAX4TPCPCEO69HyVkDDUk48IBAUrIqgbe1vjQ8g65xRL4PAFoVsu36payCqiIu_JnF6yGX6hX6mEkr8F2gFMvmpGGx31F0Y3RsfyUye2eWvgHhDQXEq7JANohrZ1s5J8r-5pyYYtXGJBhlT3_iYw"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. FEATURES SECTION: Built for Every Part of Your Semester (Unified light surfaces, inline headers, no micro-footers) -->
+<section class="scroll-mt-24" id="features">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-4 border-b border-brand-100">
+<div>
+<span class="text-xs font-extrabold tracking-widest text-brand-600 uppercase mb-1 block">Engineered For Scholars</span>
+<h2 class="text-3xl font-extrabold font-display text-brand-900">Built for Every Part of Your Semester</h2>
+</div>
+<p class="text-sm text-slate-500 mt-2 md:mt-0 max-w-md">
+          Zero spreadsheet calculations. High precision algorithms keep you ahead of university regulations and assessment deadlines.
+        </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Feature Card 1 (Span 7): Attendance Margin Calculator -->
+<div class="lg:col-span-7 bg-white rounded-3xl p-7 border border-brand-100/90 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between" id="attendance">
+<div>
+<div class="flex items-center justify-between gap-3 mb-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-sky-50 text-brand-600 border border-brand-100 flex items-center justify-center flex-shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<h3 class="text-xl font-bold font-display text-brand-900 leading-tight">Attendance Skip Calculator</h3>
+</div>
+<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 flex-shrink-0">
+                Safe Buffer: 86% Avg
+              </span>
+</div>
+<p class="text-xs text-slate-500 font-medium mb-3">Automatic margin simulation for all enrolled theory and lab credits</p>
+<p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Never get surprised by debarment. VITBIT computes the precise threshold: knowing if you can skip up to 7 upcoming classes or if you need 4 consecutive attendances to return to 75%.
+            </p>
+<!-- Visual Progress & Risk Indicators -->
+<div class="space-y-4 bg-brand-50/50 p-5 rounded-2xl border border-brand-100/80">
+<div>
+<div class="flex justify-between items-center text-xs font-bold mb-1.5">
+<span class="text-brand-900">MAT2002: Discrete Mathematics &amp; Graph Theory</span>
+<div class="flex items-center gap-2">
+<span class="text-slate-500">43/50 classes</span>
+<span class="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded text-[11px] font-extrabold">86% (+7 can skip)</span>
+</div>
+</div>
+<div class="w-full bg-slate-200/80 rounded-full h-2.5 overflow-hidden">
+<div class="bg-gradient-to-r from-brand-500 to-brand-700 h-full rounded-full" style="width: 86%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center text-xs font-bold mb-1.5">
+<span class="text-brand-900">CSE2006: Programming in Java</span>
+<div class="flex items-center gap-2">
+<span class="text-slate-500">34/50 classes</span>
+<span class="text-rose-700 bg-rose-100 px-2 py-0.5 rounded text-[11px] font-extrabold">68% (Need 4 classes)</span>
+</div>
+</div>
+<div class="w-full bg-slate-200/80 rounded-full h-2.5 overflow-hidden">
+<div class="bg-gradient-to-r from-rose-500 to-rose-600 h-full rounded-full" style="width: 68%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center text-xs font-bold mb-1.5">
+<span class="text-brand-900">CSE3003: Operating Systems</span>
+<div class="flex items-center gap-2">
+<span class="text-slate-500">50/50 classes</span>
+<span class="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded text-[11px] font-extrabold">100% (+12 can skip)</span>
+</div>
+</div>
+<div class="w-full bg-slate-200/80 rounded-full h-2.5 overflow-hidden">
+<div class="bg-gradient-to-r from-emerald-500 to-emerald-600 h-full rounded-full" style="width: 100%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Feature Card 2 (Span 5): Live Exam & Seating Finder (Unified Light Surface) -->
+<div class="lg:col-span-5 bg-white rounded-3xl p-7 border border-brand-100/90 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between" id="exams">
+<div>
+<div class="flex items-center justify-between gap-3 mb-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-pink-50 text-accent-pink border border-pink-100 flex items-center justify-center flex-shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<h3 class="text-xl font-bold font-display text-brand-900 leading-tight">Live Exam &amp; Seating Finder</h3>
+</div>
+<span class="text-xs font-extrabold text-accent-pink bg-pink-50 px-3 py-1 rounded-full border border-pink-200 flex-shrink-0">
+                In 3 Days
+              </span>
+</div>
+<p class="text-xs text-slate-500 font-medium mb-4">Hall numbers, bench allocations &amp; countdowns in one glance</p>
+<!-- Light Surface Exam Card -->
+<div class="bg-brand-50/70 rounded-2xl p-4 border border-brand-100 shadow-sm mb-4">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-bold uppercase tracking-wider text-accent-pink">Continuous Assessment (CAT-2)</span>
+<span class="text-[10px] bg-white border border-brand-200 text-brand-700 px-2 py-0.5 rounded font-mono font-semibold">FN Session</span>
+</div>
+<h4 class="text-base font-extrabold text-brand-900 leading-snug mb-3">Discrete Mathematics and Graph Theory</h4>
+<div class="grid grid-cols-2 gap-2 text-xs">
+<div class="bg-white rounded-xl p-3 border border-brand-100">
+<span class="text-[10px] text-slate-500 block uppercase font-bold">Assigned Venue</span>
+<span class="font-extrabold text-sm text-brand-900">AB02 - Room 402</span>
+</div>
+<div class="bg-white rounded-xl p-3 border border-brand-100">
+<span class="text-[10px] text-slate-500 block uppercase font-bold">Bench Allocation</span>
+<span class="font-extrabold text-sm text-brand-700">Row 9 • Bench C5</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between text-xs text-slate-600 bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-150">
+<span class="font-medium">Upcoming: Operating Systems (29 Oct)</span>
+<span class="font-bold text-brand-600">02:00 PM (AN)</span>
+</div>
+</div>
+</div>
+<!-- Feature Card 3 (Span 6): Granular Assessment Marks & Weightages -->
+<div class="lg:col-span-6 bg-white rounded-3xl p-7 border border-brand-100/90 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between" id="marks">
+<div>
+<div class="flex items-center justify-between gap-3 mb-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center flex-shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<h3 class="text-xl font-bold font-display text-brand-900 leading-tight">Assessment Marks &amp; Weightages</h3>
+</div>
+<span class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200 flex-shrink-0">
+                Grade Points: 9.0 (A)
+              </span>
+</div>
+<p class="text-xs text-slate-500 font-medium mb-4">CAT-1, CAT-2, DA assignments, and quiz analytics calculated into prospective GP</p>
+<div class="rounded-2xl border border-brand-100 overflow-hidden shadow-inner bg-slate-50">
+<img alt="Subject-wise Grades Breakdown" class="w-full h-auto object-cover max-h-[220px]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_yi6pGXW0d7-XZdOfaVACZfJ-e6Dklmd35VSNkWTdY5TejDR6tRlmZcJHzvzeD4GT1sUrMBk-45372pc6pOlQ9pCVXwcu1hpbe-A9cegyzC4tf7hhAAiXdRH91WjIP1MPGGIzrwDDPbMb8uWjmhq5DynQNUM43ZFzCKzg--Wtdd7XanHKdin6t7B5Bj2glKan9V3ydt3HB5wmTdI-HV3Gq8F5Ql0Ui7Q3PrlTbLhib_Vq4H5ntviKBA"/>
+</div>
+</div>
+</div>
+<!-- Feature Card 4 (Span 6): Academic Calendar & Instructional Days (Unified Light Surface) -->
+<div class="lg:col-span-6 bg-white rounded-3xl p-7 border border-brand-100/90 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between" id="calendar">
+<div>
+<div class="flex items-center justify-between gap-3 mb-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 border border-cyan-100 flex items-center justify-center flex-shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<h3 class="text-xl font-bold font-display text-brand-900 leading-tight">Academic Calendar &amp; Day Orders</h3>
+</div>
+<span class="text-xs font-extrabold text-cyan-700 bg-cyan-50 px-3 py-1 rounded-full border border-cyan-200 flex-shrink-0">
+                Today: Monday Order
+              </span>
+</div>
+<p class="text-xs text-slate-500 font-medium mb-4">Timetable rotation order, university holidays, and project submission deadlines</p>
+<!-- Light Surface Calendar Preview -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-brand-50/70 border border-brand-100 rounded-2xl p-4 shadow-sm">
+<div class="flex flex-col justify-between">
+<div>
+<span class="text-[10px] uppercase font-bold text-brand-600">Selected Date</span>
+<h4 class="text-base font-extrabold text-brand-900 mt-0.5">Monday, 6 October</h4>
+<p class="text-xs text-slate-600 mt-1">Instructional Day: Regular theory and practical labs as per timetable.</p>
+</div>
+<div class="mt-3 space-y-1.5 text-[11px]">
+<div class="flex items-center justify-between bg-white px-2.5 py-1.5 rounded-lg border border-brand-100">
+<span class="text-slate-700 font-medium">12 Oct: Mid-term Exam</span>
+<span class="text-accent-pink font-bold">Upcoming</span>
+</div>
+<div class="flex items-center justify-between bg-white px-2.5 py-1.5 rounded-lg border border-brand-100">
+<span class="text-slate-700 font-medium">18 Oct: Assignment Due</span>
+<span class="text-brand-600 font-bold">11:59 PM</span>
+</div>
+</div>
+</div>
+<div class="rounded-xl overflow-hidden border border-brand-100 shadow-sm max-h-[160px] bg-white">
+<img alt="Academic Calendar View" class="w-full h-auto object-cover object-top" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqhYj58j2I_AnpoTjCe_PdyxzP0ABoEDBbZ-DFTwrcah88_GV0mPQNzX6rOCvMcpZfG9nnnrQJCUJaPvWWil3gHB8sYhu0Z58TEVKzawnezm796GiYjE-kOQpyMqshAAJAmQd3BREaSYlbOTmPcwxaSqIG0PivbG6gNrPoxcGfzDuIZNa0ybOm-6F66G_wq4VAclY2rWAmcv-ZlV1VHgxmcZhLEDfDlpmcnLlNNpvp4PMa-RNdfH8p9w"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. SCREENS SHOWCASE: Clean Curated Gallery with Dark-Bezel Phone Frames (Dead Filter Tabs Removed) -->
+<section class="scroll-mt-24" id="screens">
+<div class="bg-white/80 backdrop-blur-md rounded-3xl p-8 border border-brand-100/90 shadow-card">
+<div class="mb-8 pb-4 border-b border-brand-100">
+<span class="text-xs font-extrabold tracking-widest text-brand-600 uppercase mb-1 block">Visual Walkthrough</span>
+<h2 class="text-3xl font-extrabold font-display text-brand-900">Application Screens Showcase</h2>
+<p class="text-sm text-slate-500 mt-1">Curated interface flow optimized for speed, precision, and quick reference.</p>
+</div>
+<!-- Curated 4-Screen Showcase with matching dark-bezel phone frames -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Screen 1: Profile & Credentials -->
+<div class="bg-brand-50/50 rounded-3xl p-4 border border-brand-100 hover:border-brand-300 transition-all flex flex-col justify-between group">
+<div class="rounded-[32px] p-2 bg-gradient-to-b from-brand-700 via-brand-800 to-slate-900 shadow-md mb-4">
+<div class="w-12 h-1 bg-white/25 rounded-full mx-auto mb-1.5"></div>
+<div class="rounded-[24px] overflow-hidden bg-white border border-brand-900/30">
+<img alt="Profile &amp; Credentials" class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3VceLtgC2ud0_itJR6Sq7-VjeZ1Z0BYp70qzOeleVBSxkGcBMxCJMiibspe3KBMJlDBg5LtMkEg3Ib7T-TWCvIRfd-QxQ0elmMg7zjrQMSwSU7LISnLwtFmmYcTxbHUmBbqG9Cv8sbQu1ZwG-fokn06GBru0L6K15_tDYutJrPfI4gRoXu9vAOgr2wvdqRMLL0ls-p24EJqgzokiICC906WP94xvZ_-21haOkn8exv7XKDJ7GBukyLw"/>
+</div>
+</div>
+<div class="px-1 text-left">
+<div class="flex items-center justify-between mb-1">
+<h4 class="text-sm font-bold text-brand-900">Profile &amp; Credentials</h4>
+<span class="text-[10px] font-bold text-accent-pink bg-pink-50 px-2 py-0.5 rounded-full">CGPA 9.23</span>
+</div>
+<p class="text-xs text-slate-500">Academic ID &amp; student record overview</p>
+</div>
+</div>
+<!-- Screen 2: Subject-wise Marks Breakdown -->
+<div class="bg-brand-50/50 rounded-3xl p-4 border border-brand-100 hover:border-brand-300 transition-all flex flex-col justify-between group">
+<div class="rounded-[32px] p-2 bg-gradient-to-b from-brand-700 via-brand-800 to-slate-900 shadow-md mb-4">
+<div class="w-12 h-1 bg-white/25 rounded-full mx-auto mb-1.5"></div>
+<div class="rounded-[24px] overflow-hidden bg-white border border-brand-900/30">
+<img alt="Subject-wise Marks Breakdown" class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_yi6pGXW0d7-XZdOfaVACZfJ-e6Dklmd35VSNkWTdY5TejDR6tRlmZcJHzvzeD4GT1sUrMBk-45372pc6pOlQ9pCVXwcu1hpbe-A9cegyzC4tf7hhAAiXdRH91WjIP1MPGGIzrwDDPbMb8uWjmhq5DynQNUM43ZFzCKzg--Wtdd7XanHKdin6t7B5Bj2glKan9V3ydt3HB5wmTdI-HV3Gq8F5Ql0Ui7Q3PrlTbLhib_Vq4H5ntviKBA"/>
+</div>
+</div>
+<div class="px-1 text-left">
+<div class="flex items-center justify-between mb-1">
+<h4 class="text-sm font-bold text-brand-900">Marks Breakdown</h4>
+<span class="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">Internal GP</span>
+</div>
+<p class="text-xs text-slate-500">Granular course assessments &amp; CATs</p>
+</div>
+</div>
+<!-- Screen 3: App Settings & Notifications -->
+<div class="bg-brand-50/50 rounded-3xl p-4 border border-brand-100 hover:border-brand-300 transition-all flex flex-col justify-between group">
+<div class="rounded-[32px] p-2 bg-gradient-to-b from-brand-700 via-brand-800 to-slate-900 shadow-md mb-4">
+<div class="w-12 h-1 bg-white/25 rounded-full mx-auto mb-1.5"></div>
+<div class="rounded-[24px] overflow-hidden bg-white border border-brand-900/30">
+<img alt="App Settings &amp; Notifications" class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrmjJ42NIoGIgrzDfjSWTNfxP3kuB4Edmg5h_xJoH63R67Tj7-7wEsVMnq-Qsy8Jw18QUh9_OZnwz-lwxA_Ccm22EJnfccxyr7_OsKTxGcsuoE09zqbwsBpEPh5TzJwhGVyXDvehYH6m67F9bzoJcROCqeZuWXDktiYNVG3DYmztnMxPSjglbiLLizgHIw7Ao8vJE4wGXShH8CldnZUGUSN8J4XzzBrzNqIM696sihN7A8cwwe7VjdCg"/>
+</div>
+</div>
+<div class="px-1 text-left">
+<div class="flex items-center justify-between mb-1">
+<h4 class="text-sm font-bold text-brand-900">Attendance &amp; Alerts</h4>
+<span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Thresholds</span>
+</div>
+<p class="text-xs text-slate-500">Margin thresholds &amp; debarment alarms</p>
+</div>
+</div>
+<!-- Screen 4: Dark Mode Sync & Calendar -->
+<div class="bg-brand-50/50 rounded-3xl p-4 border border-brand-100 hover:border-brand-300 transition-all flex flex-col justify-between group">
+<div class="rounded-[32px] p-2 bg-gradient-to-b from-brand-700 via-brand-800 to-slate-900 shadow-md mb-4">
+<div class="w-12 h-1 bg-white/25 rounded-full mx-auto mb-1.5"></div>
+<div class="rounded-[24px] overflow-hidden bg-white border border-brand-900/30">
+<img alt="Dark Mode Sync &amp; Calendar" class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqhYj58j2I_AnpoTjCe_PdyxzP0ABoEDBbZ-DFTwrcah88_GV0mPQNzX6rOCvMcpZfG9nnnrQJCUJaPvWWil3gHB8sYhu0Z58TEVKzawnezm796GiYjE-kOQpyMqshAAJAmQd3BREaSYlbOTmPcwxaSqIG0PivbG6gNrPoxcGfzDuIZNa0ybOm-6F66G_wq4VAclY2rWAmcv-ZlV1VHgxmcZhLEDfDlpmcnLlNNpvp4PMa-RNdfH8p9w"/>
+</div>
+</div>
+<div class="px-1 text-left">
+<div class="flex items-center justify-between mb-1">
+<h4 class="text-sm font-bold text-brand-900">Dark Mode Sync</h4>
+<span class="text-[10px] font-bold text-cyan-700 bg-cyan-50 px-2 py-0.5 rounded-full">Live Routine</span>
+</div>
+<p class="text-xs text-slate-500">Instructional day order scheduling</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. BOTTOM DOWNLOAD BANNER: Single Clear Download Trigger + Focused QR Card -->
+<section class="scroll-mt-24" id="download">
+<div class="bg-[#0F4C81] rounded-3xl p-8 lg:p-12 text-white shadow-2xl relative overflow-hidden">
+<!-- Ambient accents -->
+<div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white/10 pointer-events-none blur-2xl"></div>
+<div class="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-brand-400/20 pointer-events-none blur-2xl"></div>
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<!-- Left Info Column -->
+<div class="lg:col-span-7">
+<h2 class="text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-white mb-3">
+              Install VITBIT on Your Device
+            </h2>
+<p class="text-sm text-sky-100/90 leading-relaxed max-w-xl mb-6">
+              Connect seamlessly to your student profile. Get automatic margins, notifications before exams, and verified timetable updates. Zero ads, zero bloat, pure academic performance.
+            </p>
+<div class="flex flex-wrap items-center gap-4">
+<a class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-white hover:bg-sky-50 text-brand-900 font-bold text-sm shadow-md transition-all active:scale-[0.98] whitespace-nowrap" href="#">
+<svg class="w-4 h-4 flex-shrink-0 text-brand-600" fill="none" stroke="currentColor" stroke-width="2.3" viewbox="0 0 24 24">
+<path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Download APK (v2.4.0)</span>
+</a>
+<a class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-200 hover:text-white transition underline underline-offset-4" href="https://github.com" rel="noopener noreferrer" target="_blank">
+<span>View on GitHub Releases</span>
+<span>→</span>
+</a>
+</div>
+</div>
+<!-- Right QR Code Focused Card (Strictly for mobile scan, duplicate button removed) -->
+<div class="lg:col-span-5 flex justify-center lg:justify-end">
+<div class="bg-white rounded-3xl p-6 text-slate-800 shadow-2xl max-w-xs w-full border border-sky-100 flex flex-col items-center text-center">
+<div class="w-36 h-36 bg-brand-50 p-3 rounded-2xl border border-brand-200 flex items-center justify-center mb-3">
+<svg class="w-28 h-28" fill="#0F4C81" viewbox="0 0 100 100">
+<rect fill="none" height="28" rx="4" stroke="#0F4C81" stroke-width="6" width="28" x="5" y="5"></rect>
+<rect height="12" rx="2" width="12" x="13" y="13"></rect>
+<rect fill="none" height="28" rx="4" stroke="#0F4C81" stroke-width="6" width="28" x="67" y="5"></rect>
+<rect height="12" rx="2" width="12" x="75" y="13"></rect>
+<rect fill="none" height="28" rx="4" stroke="#0F4C81" stroke-width="6" width="28" x="5" y="67"></rect>
+<rect height="12" rx="2" width="12" x="13" y="75"></rect>
+<rect height="6" width="14" x="42" y="12"></rect>
+<rect height="14" width="8" x="42" y="24"></rect>
+<rect height="16" width="16" x="42" y="44"></rect>
+<rect height="8" width="12" x="64" y="44"></rect>
+<rect height="18" width="18" x="64" y="60"></rect>
+<rect height="20" width="10" x="42" y="68"></rect>
+<rect height="10" width="10" x="24" y="44"></rect>
+<circle cx="86" cy="86" r="4"></circle>
+</svg>
+</div>
+<h4 class="text-sm font-bold text-brand-900">Scan to Download on Android</h4>
+<p class="text-[11px] text-slate-500 mt-1">Point your phone camera to download directly to your mobile device.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- 6. FOOTER: Clean, balanced single horizontal row -->
+<footer class="max-w-[1440px] mx-auto px-6 py-8 border-t border-brand-200/80">
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+<!-- Left: Logo + Copyright -->
+<div class="flex items-center gap-3">
+<div class="w-7 h-7 rounded-lg bg-brand-600 text-white flex items-center justify-center font-bold text-xs shadow-sm">
+          V
+        </div>
+<p class="text-xs text-slate-500">
+          © 2026 VITBIT Academic Suite. All rights reserved.
+        </p>
+</div>
+<!-- Right: Links with whitespace-nowrap -->
+<div class="flex items-center gap-6 text-xs font-semibold text-brand-700">
+<a class="hover:text-brand-900 transition whitespace-nowrap" href="https://github.com" rel="noopener noreferrer" target="_blank">GitHub</a>
+<a class="hover:text-brand-900 transition whitespace-nowrap" href="#">Release Notes</a>
+<a class="hover:text-brand-900 transition whitespace-nowrap" href="#">Privacy Policy</a>
+</div>
+</div>
+</footer>
+</body></html>
