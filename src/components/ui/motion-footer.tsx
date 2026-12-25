@@ -740,8 +740,7 @@ export function CinematicFooter({
                 <span className="btn-float-download inline-flex">
                   <MagneticButton
                     as="a"
-                    href="https://github.com/18-abhishek/Vitbit-Download-page/releases/download/v1.0.0/vitbit-v1.0.0.apk"
-                    download
+                    href="/api/download"
                     className="vitbit-download-btn footer-primary-glass-pill px-9 py-4 md:px-12 md:py-4.5 rounded-full font-bold text-base md:text-lg flex items-center gap-3.5 group cursor-pointer"
                   >
                     <svg className="w-6 h-6 text-white group-hover:scale-110 transition-transform duration-300" viewBox="0 0 24 24" fill="currentColor">
