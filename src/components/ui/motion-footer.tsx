@@ -266,37 +266,49 @@ const STYLES = `
 
 /* Mobile-only (<640px) one-screen 100dvh composition; desktop/tablet untouched */
 @media (max-width: 639px) {
+  .vitbit-watermark {
+    bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .vitbit-watermark span {
+    font-size: clamp(3.75rem, 19vw, 5.25rem);
+    line-height: 0.88;
+  }
+
   .vitbit-marquee {
-    top: calc(1.75rem + env(safe-area-inset-top, 0px));
+    top: calc(1.5rem + env(safe-area-inset-top, 0px));
     padding-top: 0.625rem;
     padding-bottom: 0.625rem;
   }
 
   .vitbit-hero-content {
-    padding-top: clamp(4.75rem, 11dvh, 6.25rem);
-    padding-bottom: 0.25rem;
+    justify-content: flex-start;
+    padding-top: clamp(5.25rem, 13dvh, 7rem);
+    padding-bottom: 0.5rem;
     padding-left: 1rem;
     padding-right: 1rem;
   }
 
   .vitbit-headline {
-    font-size: clamp(1.625rem, 7.2vw, 2.125rem);
-    line-height: 1.15;
+    font-size: clamp(1.65rem, 7vw, 2.125rem);
+    line-height: 1.16;
     min-height: 2.35em;
-    margin-bottom: clamp(0.625rem, 1.8dvh, 1.125rem);
+    margin-bottom: clamp(0.875rem, 2.2dvh, 1.375rem);
   }
 
   .vitbit-subtitle {
-    font-size: clamp(0.8125rem, 3.4vw, 0.9375rem);
-    margin-bottom: clamp(0.75rem, 2dvh, 1.125rem);
+    font-size: clamp(0.8125rem, 3.5vw, 0.9375rem);
+    margin-bottom: clamp(1.125rem, 2.8dvh, 1.625rem);
   }
 
   .vitbit-download-wrap {
-    margin-bottom: clamp(0.875rem, 2.2dvh, 1.25rem);
+    margin-bottom: clamp(1.125rem, 2.8dvh, 1.625rem);
   }
 
   .vitbit-download-btn {
-    padding: 0.8125rem 1.75rem;
+    padding: 0.875rem 2rem;
     font-size: 0.9375rem;
   }
 
@@ -304,8 +316,8 @@ const STYLES = `
     display: grid;
     grid-template-columns: repeat(2, max-content);
     justify-content: center;
-    gap: 0.625rem 0.625rem;
-    margin-bottom: clamp(0.875rem, 2.4dvh, 1.375rem);
+    gap: clamp(0.75rem, 1.8dvh, 0.95rem) 0.75rem;
+    margin-bottom: clamp(1rem, 2.4dvh, 1.5rem);
   }
 
   .vitbit-pills-group > :nth-child(3) {
@@ -314,24 +326,33 @@ const STYLES = `
   }
 
   .vitbit-pill-btn {
-    padding: 0.625rem 1.25rem;
-    font-size: 0.78125rem;
+    padding: 0.75rem 1.375rem;
+    font-size: 0.8125rem;
+    line-height: 1.2;
     white-space: nowrap;
   }
 
+  .vitbit-pills-group > :nth-child(3).vitbit-pill-btn {
+    padding: 0.75rem 1.75rem;
+  }
+
   .vitbit-social-row {
-    height: 40px;
-    gap: 1.5rem;
+    height: auto;
+    gap: 1.75rem;
+  }
+
+  .vitbit-social-link {
+    padding: 0.375rem;
   }
 
   .vitbit-social-svg {
-    width: 2.375rem;
-    height: 2.375rem;
+    width: 3rem;
+    height: 3rem;
   }
 
   .vitbit-bottom-bar {
-    padding-top: 0.25rem;
-    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+    padding-top: 0.5rem;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
     padding-left: max(1rem, env(safe-area-inset-left, 0px));
     padding-right: max(1rem, env(safe-area-inset-right, 0px));
   }
@@ -339,52 +360,65 @@ const STYLES = `
 
 /* Short-height Android viewports (e.g. 360x740 with browser chrome) */
 @media (max-width: 639px) and (max-height: 700px) {
+  .vitbit-watermark {
+    bottom: max(0.25rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  .vitbit-watermark span {
+    font-size: clamp(3.25rem, 17.5vw, 4.5rem);
+    line-height: 0.88;
+  }
+
   .vitbit-marquee {
-    top: calc(1.25rem + env(safe-area-inset-top, 0px));
+    top: calc(1.125rem + env(safe-area-inset-top, 0px));
     padding-top: 0.5rem;
     padding-bottom: 0.5rem;
   }
 
   .vitbit-hero-content {
-    padding-top: 4.25rem;
+    padding-top: 4.5rem;
   }
 
   .vitbit-headline {
-    font-size: clamp(1.45rem, 6.6vw, 1.85rem);
-    min-height: 2.2em;
-    margin-bottom: 0.5rem;
-  }
-
-  .vitbit-subtitle {
+    font-size: clamp(1.5rem, 6.4vw, 1.875rem);
+    min-height: 2.25em;
     margin-bottom: 0.625rem;
   }
 
+  .vitbit-subtitle {
+    margin-bottom: 0.875rem;
+  }
+
   .vitbit-download-wrap {
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.875rem;
   }
 
   .vitbit-download-btn {
-    padding: 0.7rem 1.5rem;
+    padding: 0.75rem 1.75rem;
     font-size: 0.875rem;
   }
 
   .vitbit-pills-group {
-    gap: 0.5rem;
+    gap: 0.625rem 0.625rem;
     margin-bottom: 0.75rem;
   }
 
   .vitbit-pill-btn {
-    padding: 0.55rem 1.125rem;
-    font-size: 0.75rem;
+    padding: 0.625rem 1.25rem;
+    font-size: 0.78125rem;
   }
 
-  .vitbit-social-row {
-    height: 36px;
+  .vitbit-pills-group > :nth-child(3).vitbit-pill-btn {
+    padding: 0.625rem 1.5rem;
   }
 
   .vitbit-social-svg {
-    width: 2.125rem;
-    height: 2.125rem;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .vitbit-bottom-bar {
+    padding-bottom: max(0.625rem, env(safe-area-inset-bottom, 0px));
   }
 }
 `;
@@ -624,7 +658,7 @@ export function CinematicFooter({
           {/* Giant background text */}
           <div
             ref={giantTextRef}
-            className="footer-giant-bg-text absolute -bottom-[2vh] md:-bottom-[3vh] inset-x-0 w-full px-4 sm:px-8 md:px-12 pointer-events-none select-none z-0"
+            className="vitbit-watermark footer-giant-bg-text absolute -bottom-[2vh] md:-bottom-[3vh] inset-x-0 w-full px-4 sm:px-8 md:px-12 pointer-events-none select-none z-0"
           >
             <span>V</span>
             <span>I</span>
@@ -737,7 +771,7 @@ export function CinematicFooter({
                   rel="noopener noreferrer"
                   aria-label="WhatsApp Channel"
                   title="WhatsApp"
-                  className="social-link inline-flex items-center justify-center bg-transparent p-1.5 rounded-full opacity-90 hover:opacity-100 transition-opacity duration-300 group"
+                  className="vitbit-social-link social-link inline-flex items-center justify-center bg-transparent p-1.5 rounded-full opacity-90 hover:opacity-100 transition-opacity duration-300 group"
                 >
                   <span className="social-icon-outer-wa inline-flex items-center justify-center">
                     <svg
@@ -775,7 +809,7 @@ export function CinematicFooter({
                   rel="noopener noreferrer"
                   aria-label="Telegram Channel"
                   title="Telegram"
-                  className="social-link inline-flex items-center justify-center bg-transparent p-1.5 rounded-full opacity-90 hover:opacity-100 transition-opacity duration-300 group"
+                  className="vitbit-social-link social-link inline-flex items-center justify-center bg-transparent p-1.5 rounded-full opacity-90 hover:opacity-100 transition-opacity duration-300 group"
                 >
                   <span className="social-icon-outer-tg inline-flex items-center justify-center">
                     <svg
@@ -812,7 +846,7 @@ export function CinematicFooter({
             <MagneticButton
               as="button"
               onClick={scrollToTop}
-              className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full footer-glass-pill flex items-center justify-center cursor-pointer group shrink-0"
+              className="hidden sm:flex w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full footer-glass-pill items-center justify-center cursor-pointer group shrink-0"
               aria-label="Back to top"
             >
               <svg className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 transform group-hover:-translate-y-1.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
