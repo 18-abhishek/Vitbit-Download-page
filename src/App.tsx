@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { AttendanceCard } from "@/components/AttendanceCard";
@@ -14,6 +15,8 @@ import { SecuritySection } from "@/components/SecuritySection";
 import { ReleasesSection } from "@/components/ReleasesSection";
 import { FaqSection } from "@/components/FaqSection";
 import { DownloadSection } from "@/components/DownloadSection";
+import { Footer } from "@/components/Footer";
+import { LegalRevealSection, LegalPageType } from "@/components/LegalRevealSection";
 import { DownloadModal } from "@/components/DownloadModal";
 import { ImageLightboxModal } from "@/components/ImageLightboxModal";
 import { MarksDetailModal } from "@/components/MarksDetailModal";
@@ -32,6 +35,92 @@ export function App() {
   const [isMarksModalOpen, setIsMarksModalOpen] = useState(false);
   const [selectedSubject, setSelectedSubject] = useState<SubjectGrade | undefined>(undefined);
   const [seatMapExam, setSeatMapExam] = useState<ExamDetail | null>(null);
+
+  const [activeLegalPage, setActiveLegalPage] = useState<LegalPageType | null>(null);
+  const returnScrollYRef = useRef<number>(0);
+  const isTransitioningRef = useRef<boolean>(false);
+  const transitionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const scrollCleanupRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (transitionTimerRef.current) {
+        clearTimeout(transitionTimerRef.current);
+      }
+      if (scrollCleanupRef.current) {
+        scrollCleanupRef.current();
+      }
+    };
+  }, []);
+
+  const handleOpenLegal = useCallback(
+    (page: LegalPageType) => {
+      if (isTransitioningRef.current) return;
+
+      if (activeLegalPage === null) {
+        returnScrollYRef.current = window.scrollY;
+      }
+
+      isTransitioningRef.current = true;
+      setActiveLegalPage(page);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          ScrollTrigger.refresh();
+          window.scrollTo({
+            top: document.documentElement.scrollHeight - window.innerHeight,
+            behavior: "smooth",
+          });
+        });
+      });
+
+      if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
+      transitionTimerRef.current = setTimeout(() => {
+        isTransitioningRef.current = false;
+      }, 600);
+    },
+    [activeLegalPage]
+  );
+
+  const handleCloseLegal = useCallback(() => {
+    if (isTransitioningRef.current || activeLegalPage === null) return;
+
+    isTransitioningRef.current = true;
+    const targetY = Math.max(0, returnScrollYRef.current);
+
+    const finalizeClose = () => {
+      if (scrollCleanupRef.current) {
+        scrollCleanupRef.current();
+        scrollCleanupRef.current = null;
+      }
+      if (transitionTimerRef.current) {
+        clearTimeout(transitionTimerRef.current);
+        transitionTimerRef.current = null;
+      }
+      setActiveLegalPage(null);
+      isTransitioningRef.current = false;
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+    };
+
+    const onScroll = () => {
+      if (Math.abs(window.scrollY - targetY) <= 4) {
+        finalizeClose();
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    scrollCleanupRef.current = () => window.removeEventListener("scroll", onScroll);
+
+    window.scrollTo({
+      top: targetY,
+      behavior: "smooth",
+    });
+
+    if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
+    transitionTimerRef.current = setTimeout(finalizeClose, 1000);
+  }, [activeLegalPage]);
 
   const handleOpenMarksDetails = (grade?: SubjectGrade) => {
     setSelectedSubject(grade);
@@ -87,7 +176,16 @@ export function App() {
 
           <DownloadSection onDownloadClick={() => setIsDownloadModalOpen(true)} />
         </div>
+
+        <Footer
+          onOpenPrivacy={() => handleOpenLegal("privacy")}
+          onOpenTerms={() => handleOpenLegal("terms")}
+        />
       </main>
+
+      {activeLegalPage && (
+        <LegalRevealSection page={activeLegalPage} onClose={handleCloseLegal} />
+      )}
 
       {/* Interactive Modals */}
       <DownloadModal

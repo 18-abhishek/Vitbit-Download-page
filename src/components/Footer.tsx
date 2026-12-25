@@ -1,6 +1,11 @@
 import React from 'react';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onOpenPrivacy?: () => void;
+  onOpenTerms?: () => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onOpenPrivacy, onOpenTerms }) => {
   return (
     <footer className="max-w-[1440px] mx-auto px-6 pt-10 pb-12 border-t border-brand-200/80 text-xs text-slate-600">
       {/* Top row: Brand + Navigation Links */}
@@ -70,6 +75,23 @@ export const Footer: React.FC = () => {
       {/* Bottom: Copyright & Tagline */}
       <div className="pt-6 border-t border-brand-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-400 text-[11px]">
         <p>© 2026 VITBIT Academic Suite. All rights reserved.</p>
+        <div className="flex items-center gap-4 text-xs font-semibold text-brand-700">
+          <button
+            type="button"
+            onClick={onOpenPrivacy}
+            className="hover:text-brand-900 transition cursor-pointer whitespace-nowrap"
+          >
+            Privacy Policy
+          </button>
+          <span className="text-brand-200">•</span>
+          <button
+            type="button"
+            onClick={onOpenTerms}
+            className="hover:text-brand-900 transition cursor-pointer whitespace-nowrap"
+          >
+            Terms of Service
+          </button>
+        </div>
         <p className="font-semibold text-brand-700">VITBIT — Your academics. One place.</p>
       </div>
     </footer>

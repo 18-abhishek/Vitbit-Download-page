@@ -252,12 +252,14 @@ export interface CurtainRevealContainerProps {
   children: React.ReactNode;
   ariaLabel?: string;
   contentClassName?: string;
+  deps?: React.DependencyList;
 }
 
 export function CurtainRevealContainer({
   children,
   ariaLabel,
   contentClassName,
+  deps = [],
 }: CurtainRevealContainerProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -265,6 +267,7 @@ export function CurtainRevealContainer({
   useCurtainReveal({
     wrapperRef,
     revealRefs: [contentRef],
+    deps,
   });
 
   return (
