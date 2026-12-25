@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@config "../tailwind.config.js";
 
 :root {
   --radius: 0.625rem;
@@ -54,4 +55,56 @@ body {
   color: var(--foreground);
   -webkit-tap-highlight-color: transparent;
   overflow-x: hidden;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  height: 7px;
+  width: 7px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(15, 76, 129, 0.05);
+  border-radius: 12px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #9ecfe8;
+  border-radius: 12px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #5baed7;
+}
+
+.perspective-stage {
+  perspective: 1600px;
+}
+
+.phone-perspective-left {
+  transform: rotateY(16deg) rotateX(4deg) scale(0.92) translateY(18px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.phone-perspective-left:hover {
+  transform: rotateY(4deg) scale(0.98) translateY(0px);
+  z-index: 30;
+}
+
+.phone-perspective-center {
+  transform: translateZ(30px) scale(1);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.phone-perspective-center:hover {
+  transform: translateZ(50px) scale(1.03);
+}
+
+.phone-perspective-right {
+  transform: rotateY(-16deg) rotateX(4deg) scale(0.92) translateY(18px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.phone-perspective-right:hover {
+  transform: rotateY(-4deg) scale(0.98) translateY(0px);
+  z-index: 30;
 }
