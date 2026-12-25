@@ -14,11 +14,11 @@ import { SecuritySection } from "@/components/SecuritySection";
 import { ReleasesSection } from "@/components/ReleasesSection";
 import { FaqSection } from "@/components/FaqSection";
 import { DownloadSection } from "@/components/DownloadSection";
+import { Footer } from "@/components/Footer";
 import { DownloadModal } from "@/components/DownloadModal";
 import { ImageLightboxModal } from "@/components/ImageLightboxModal";
 import { MarksDetailModal } from "@/components/MarksDetailModal";
 import { SeatMapModal } from "@/components/SeatMapModal";
-import { CinematicFooter } from "@/components/ui/motion-footer";
 import {
   initialAttendanceCourses,
   mockExams,
@@ -41,12 +41,7 @@ export function App() {
 
   return (
     <div className="relative w-full bg-[#F4F7FB] min-h-screen font-sans selection:bg-[#1E3453] selection:text-white overflow-x-hidden">
-      {/*
-        MAIN CONTENT AREA
-        We use a high z-index to allow the user
-        to scroll down and reveal the footer securely underneath.
-      */}
-      <main className="relative z-10 w-full bg-[#F4F7FB] text-[#0F172A] border-b border-[#DCE4EE] shadow-md rounded-b-3xl pb-16">
+      <main className="relative w-full bg-[#F4F7FB] text-[#0F172A]">
         <Navbar onDownloadClick={() => setIsDownloadModalOpen(true)} />
 
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 space-y-16 sm:space-y-20">
@@ -93,10 +88,9 @@ export function App() {
 
           <DownloadSection onDownloadClick={() => setIsDownloadModalOpen(true)} />
         </div>
-      </main>
 
-      {/* The Cinematic Footer is injected here */}
-      <CinematicFooter />
+        <Footer />
+      </main>
 
       {/* Interactive Modals */}
       <DownloadModal

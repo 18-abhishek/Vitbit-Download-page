@@ -179,7 +179,123 @@ const STYLES = `
 `;
 
 // -------------------------------------------------------------------------
-// 2. MAGNETIC BUTTON PRIMITIVE (Zero Dependency)
+// 2. REUSABLE CURTAIN REVEAL ANIMATION INFRASTRUCTURE
+// -------------------------------------------------------------------------
+export interface UseCurtainRevealOptions {
+  wrapperRef: React.RefObject<HTMLDivElement | null>;
+  revealRefs: Array<React.RefObject<HTMLElement | null>>;
+  parallaxRef?: React.RefObject<HTMLElement | null>;
+  deps?: React.DependencyList;
+}
+
+export function useCurtainReveal({
+  wrapperRef,
+  revealRefs,
+  parallaxRef,
+  deps = [],
+}: UseCurtainRevealOptions) {
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!wrapperRef.current) return;
+
+    // React strict mode compatible GSAP context cleanup
+    const ctx = gsap.context(() => {
+      if (parallaxRef?.current) {
+        gsap.fromTo(
+          parallaxRef.current,
+          { y: "10vh", scale: 0.85, opacity: 0, transformOrigin: "center bottom" },
+          {
+            y: "0vh",
+            scale: 1,
+            opacity: 1,
+            ease: "power1.out",
+            scrollTrigger: {
+              trigger: wrapperRef.current,
+              start: "top 80%",
+              end: "bottom bottom",
+              scrub: 1,
+            },
+          }
+        );
+      }
+
+      const targets = revealRefs
+        .map((r) => r.current)
+        .filter((el): el is HTMLElement => el !== null);
+
+      if (targets.length > 0) {
+        gsap.fromTo(
+          targets,
+          { y: 50, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            stagger: 0.15,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: wrapperRef.current,
+              start: "top 40%",
+              end: "bottom bottom",
+              scrub: 1,
+            },
+          }
+        );
+      }
+    }, wrapperRef);
+
+    return () => ctx.revert();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+}
+
+export interface CurtainRevealContainerProps {
+  children: React.ReactNode;
+  ariaLabel?: string;
+  contentClassName?: string;
+}
+
+export function CurtainRevealContainer({
+  children,
+  ariaLabel,
+  contentClassName,
+}: CurtainRevealContainerProps) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  useCurtainReveal({
+    wrapperRef,
+    revealRefs: [contentRef],
+  });
+
+  return (
+    <>
+      <style dangerouslySetInnerHTML={{ __html: STYLES }} />
+      <div
+        ref={wrapperRef}
+        className="relative h-screen w-full"
+        style={{ clipPath: "polygon(0% 0, 100% 0%, 100% 100%, 0 100%)" }}
+        aria-label={ariaLabel}
+      >
+        <section className="fixed bottom-0 left-0 flex h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#F4F7FB] text-[#0F172A] cinematic-footer-wrapper">
+          {/* Ambient Grid Background */}
+          <div className="footer-bg-grid absolute inset-0 z-0 pointer-events-none" />
+          {/* Ambient Light Aurora Glow */}
+          <div className="footer-aurora animate-footer-breathe pointer-events-none" />
+
+          <div
+            ref={contentRef}
+            className={cn("relative z-10 w-full flex flex-col items-center justify-center", contentClassName)}
+          >
+            {children}
+          </div>
+        </section>
+      </div>
+    </>
+  );
+}
+
+// -------------------------------------------------------------------------
+// 3. MAGNETIC BUTTON PRIMITIVE (Zero Dependency)
 // -------------------------------------------------------------------------
 export type MagneticButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & 
   React.AnchorHTMLAttributes<HTMLAnchorElement> & {
@@ -309,51 +425,11 @@ export function CinematicFooter() {
     return () => clearTimeout(timer);
   }, [displayText, isDeleting, questionIndex]);
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (!wrapperRef.current) return;
-
-    // React strict mode compatible GSAP context cleanup
-    const ctx = gsap.context(() => {
-      // Background Parallax
-      gsap.fromTo(
-        giantTextRef.current,
-        { y: "10vh", scale: 0.85, opacity: 0, transformOrigin: "center bottom" },
-        {
-          y: "0vh",
-          scale: 1,
-          opacity: 1,
-          ease: "power1.out",
-          scrollTrigger: {
-            trigger: wrapperRef.current,
-            start: "top 80%",
-            end: "bottom bottom",
-            scrub: 1,
-          },
-        }
-      );
-
-      // Staggered Content Reveal
-      gsap.fromTo(
-        [headingRef.current, linksRef.current],
-        { y: 50, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          stagger: 0.15,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: wrapperRef.current,
-            start: "top 40%",
-            end: "bottom bottom",
-            scrub: 1,
-          },
-        }
-      );
-    }, wrapperRef);
-
-    return () => ctx.revert();
-  },[]);
+  useCurtainReveal({
+    wrapperRef,
+    parallaxRef: giantTextRef,
+    revealRefs: [headingRef, linksRef],
+  });
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
