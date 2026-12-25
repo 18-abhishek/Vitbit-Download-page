@@ -176,12 +176,99 @@ const STYLES = `
 .typewriter-cursor {
   animation: typewriter-blink 0.8s step-start infinite;
 }
+
+/* Dual-Layer Social Icon Animations */
+@keyframes social-outer-float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-2.5px) scale(1.03); }
+}
+
+@keyframes social-wa-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.96; }
+  50% { transform: scale(1.045); opacity: 1; }
+}
+
+@keyframes social-wa-handset {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  68% { transform: rotate(-10deg); }
+  76% { transform: rotate(8deg); }
+  84% { transform: rotate(-6deg); }
+  92% { transform: rotate(4deg); }
+}
+
+@keyframes social-tg-plane {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+  50% { transform: translate(1.6px, -1.4px) rotate(-4deg); }
+}
+
+@keyframes social-gmail-flap {
+  0%, 100% { transform: scaleY(1) translateY(0px); }
+  50% { transform: scaleY(0.9) translateY(-0.5px); }
+}
+
+.social-icon-outer-wa {
+  animation: social-outer-float 4.6s ease-in-out infinite;
+}
+
+.social-icon-outer-tg {
+  animation: social-outer-float 5.1s ease-in-out -1.4s infinite;
+}
+
+.social-icon-outer-gm {
+  animation: social-outer-float 4.3s ease-in-out -0.7s infinite;
+}
+
+.social-wa-bg {
+  transform-origin: center;
+  animation: social-wa-pulse 3.6s ease-in-out infinite;
+}
+
+.social-wa-handset {
+  transform-origin: 16px 16px;
+  animation: social-wa-handset 3.2s ease-in-out infinite;
+}
+
+.social-tg-plane {
+  transform-origin: 16px 16px;
+  animation: social-tg-plane 3.4s ease-in-out infinite;
+}
+
+.social-gmail-flap {
+  transform-origin: 12px 6.5px;
+  animation: social-gmail-flap 3.1s ease-in-out infinite;
+}
+
+.social-link:hover .social-wa-handset {
+  animation-duration: 1.8s;
+}
+
+.social-link:hover .social-tg-plane {
+  transform: translate(2.4px, -2px) rotate(-6deg);
+}
+
+.social-link:hover .social-gmail-flap {
+  animation-duration: 1.7s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-icon-outer-wa,
+  .social-icon-outer-tg,
+  .social-icon-outer-gm,
+  .social-wa-bg,
+  .social-wa-handset,
+  .social-tg-plane,
+  .social-gmail-flap {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
 `;
 
 // -------------------------------------------------------------------------
 // 2. MAGNETIC BUTTON PRIMITIVE (Zero Dependency)
 // -------------------------------------------------------------------------
-export type MagneticButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & 
+export type MagneticButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
   React.AnchorHTMLAttributes<HTMLAnchorElement> & {
     as?: React.ElementType;
   };
@@ -236,7 +323,7 @@ export const MagneticButton = React.forwardRef<HTMLElement, MagneticButtonProps>
       }, element);
 
       return () => ctx.revert();
-    },[]);
+    }, []);
 
     return (
       <Component
@@ -276,7 +363,17 @@ const MarqueeItem = () => (
   </div>
 );
 
-export function CinematicFooter() {
+export interface CinematicFooterProps {
+  onOpenPrivacy?: () => void;
+  onOpenTerms?: () => void;
+  hasCurtainAbove?: boolean;
+}
+
+export function CinematicFooter({
+  onOpenPrivacy,
+  onOpenTerms,
+  hasCurtainAbove = false,
+}: CinematicFooterProps = {}) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const giantTextRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -311,9 +408,9 @@ export function CinematicFooter() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (!wrapperRef.current) return;
+    if (!hasCurtainAbove || !wrapperRef.current) return;
 
-    // React strict mode compatible GSAP context cleanup
+    // React strict mode compatible GSAP context cleanup (original curtain-reveal animation)
     const ctx = gsap.context(() => {
       // Background Parallax
       gsap.fromTo(
@@ -353,7 +450,7 @@ export function CinematicFooter() {
     }, wrapperRef);
 
     return () => ctx.revert();
-  },[]);
+  }, [hasCurtainAbove]);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -362,20 +459,30 @@ export function CinematicFooter() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: STYLES }} />
-      
-      {/* 
+
+      {/*
         The "Curtain Reveal" Wrapper:
         It sits in standard flow. Because it has clip-path, its contents
-        are ONLY visible within its bounding box. 
+        are ONLY visible within its bounding box.
       */}
       <div
         ref={wrapperRef}
-        className="relative h-screen w-full"
-        style={{ clipPath: "polygon(0% 0, 100% 0%, 100% 100%, 0 100%)" }}
+        className={hasCurtainAbove ? "relative h-screen w-full" : "relative min-h-screen w-full"}
+        style={
+          hasCurtainAbove
+            ? { clipPath: "polygon(0% 0, 100% 0%, 100% 100%, 0 100%)" }
+            : undefined
+        }
       >
-        {/* The actual footer stays fixed to the viewport underneath everything */}
-        <footer className="fixed bottom-0 left-0 flex h-screen w-full flex-col justify-between overflow-hidden bg-[#F4F7FB] text-[#0F172A] cinematic-footer-wrapper">
-          
+        {/* The actual footer stays fixed to the viewport underneath the curtain when active */}
+        <footer
+          className={
+            hasCurtainAbove
+              ? "fixed bottom-0 left-0 flex h-screen w-full flex-col justify-between overflow-hidden bg-[#F4F7FB] text-[#0F172A] cinematic-footer-wrapper"
+              : "relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#F4F7FB] text-[#0F172A] cinematic-footer-wrapper"
+          }
+        >
+
           {/* Ambient Grid Background */}
           <div className="footer-bg-grid absolute inset-0 z-0 pointer-events-none" />
 
@@ -393,7 +500,7 @@ export function CinematicFooter() {
           </div>
 
           {/* 1. Diagonal Sleek Marquee (Top of footer) */}
-          <div 
+          <div
             className="absolute top-14 md:top-18 -left-[5%] w-[110%] overflow-hidden bg-[#0F172A] py-3.5 md:py-4 z-10 shadow-xl"
             style={{ transform: "rotate(-2.5deg)" }}
           >
@@ -405,13 +512,13 @@ export function CinematicFooter() {
           </div>
 
           {/* 2. Main Center Content */}
-          <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 mt-16 w-full max-w-5xl mx-auto">
+          <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pt-28 sm:pt-32 md:pt-36 pb-4 w-full max-w-5xl mx-auto">
             {/* Ambient Light Aurora Glow - Centered behind heading & primary CTA */}
             <div className="footer-aurora animate-footer-breathe pointer-events-none" />
 
             <h2
               ref={headingRef}
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black text-[#0F172A] tracking-tight mb-1 text-center relative z-10 min-h-[2.4em] flex flex-col justify-center px-4"
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black text-[#0F172A] tracking-tight mb-[clamp(18px,2.2vw,32px)] text-center relative z-10 min-h-[2.4em] flex flex-col justify-center px-4"
             >
               <span className="inline-block max-w-full">
                 {displayText}
@@ -420,14 +527,14 @@ export function CinematicFooter() {
             </h2>
 
             {/* Interactive Magnetic Pills Layout */}
-            <div ref={linksRef} className="flex flex-col items-center gap-4 w-full">
+            <div ref={linksRef} className="flex flex-col items-center w-full">
               {/* Subtitle above CTA */}
-              <p className="text-sm md:text-md font-bold tracking-wide text-[#52647A] text-center -mb-1">
+              <p className="text-sm md:text-md font-bold tracking-wide text-[#52647A] text-center mb-[clamp(14px,1.5vw,20px)]">
                 All combined solutions in one single app
               </p>
 
               {/* Primary CTA (Download Android) */}
-              <div className="flex justify-center w-full">
+              <div className="flex justify-center w-full mb-[clamp(18px,1.8vw,24px)]">
                 <MagneticButton
                   as="a"
                   href="https://github.com/18-abhishek/Vitbit-Download-page/releases/download/v1.0.0/vitbit-v1.0.0.apk"
@@ -442,22 +549,122 @@ export function CinematicFooter() {
               </div>
 
               {/* Secondary Text Links */}
-              <div className="flex flex-wrap justify-center gap-3 md:gap-4 w-full mt-1">
-                <MagneticButton as="a" href="#" className="footer-glass-pill px-7 py-3 md:px-8 md:py-3.5 rounded-full font-semibold text-xs md:text-sm cursor-pointer">
+              <div className="flex flex-wrap justify-center gap-3 md:gap-4 w-full mb-[clamp(16px,1.6vw,22px)]">
+                <MagneticButton
+                  as="button"
+                  type="button"
+                  onClick={onOpenPrivacy}
+                  className="footer-glass-pill px-7 py-3 md:px-8 md:py-3.5 rounded-full font-semibold text-xs md:text-sm cursor-pointer"
+                >
                   Privacy Policy
                 </MagneticButton>
-                <MagneticButton as="a" href="#" className="footer-glass-pill px-7 py-3 md:px-8 md:py-3.5 rounded-full font-semibold text-xs md:text-sm cursor-pointer">
+                <MagneticButton
+                  as="button"
+                  type="button"
+                  onClick={onOpenTerms}
+                  className="footer-glass-pill px-7 py-3 md:px-8 md:py-3.5 rounded-full font-semibold text-xs md:text-sm cursor-pointer"
+                >
                   Terms of Service
                 </MagneticButton>
-                <MagneticButton as="a" href="#" className="footer-glass-pill px-7 py-3 md:px-8 md:py-3.5 rounded-full font-semibold text-xs md:text-sm cursor-pointer">
-                  Support
+                <MagneticButton
+                  as="a"
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=vitbit.helpdesk@gmail.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Email VITBIT Support via Gmail"
+                  className="footer-glass-pill px-7 py-3 md:px-8 md:py-3.5 rounded-full font-semibold text-xs md:text-sm cursor-pointer inline-flex items-center gap-2 group"
+                >
+                  <svg
+                    className="w-4 h-4 md:w-4.5 md:h-4.5 shrink-0 transition-transform duration-300 group-hover:scale-110"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path fill="#4285F4" d="M2 6.8v10.4c0 1 .8 1.8 1.8 1.8H6V11.2L2 8.2V6.8z" />
+                    <path fill="#34A853" d="M18 19h2.2c1 0 1.8-.8 1.8-1.8V6.8l-4 3v9.2z" />
+                    <g className="social-gmail-flap">
+                      <path fill="#FBBC04" d="M18 11.2V6.5l3.2-2.4c.5-.4 1.3 0 1.3.7v2L18 11.2z" />
+                      <path fill="#EA4335" d="M6 11.2V6.5l6 4.5 6-4.5v4.7l-6 4.5-6-4.5z" />
+                      <path fill="#C5221F" d="M2 6.8v-2c0-.7.8-1.1 1.3-.7L6 6.5v4.7L2 8.2V6.8z" />
+                    </g>
+                  </svg>
+                  <span>Support</span>
                 </MagneticButton>
+              </div>
+
+              {/* Social Links (WhatsApp + Telegram) */}
+              <div className="flex items-center justify-center gap-[clamp(22px,2.2vw,30px)] h-[44px] md:h-[46px]">
+                {/* WhatsApp - Official Green with independent handset + outer pulse */}
+                <MagneticButton
+                  as="a"
+                  href="https://whatsapp.com/channel/0029Vb9m5de5q08kDrEOXw1a"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp Channel"
+                  title="WhatsApp"
+                  className="social-link inline-flex items-center justify-center bg-transparent p-1.5 rounded-full opacity-90 hover:opacity-100 transition-opacity duration-300 group"
+                >
+                  <span className="social-icon-outer-wa inline-flex items-center justify-center">
+                    <svg
+                      className="w-11 h-11 md:w-14 md:h-14 drop-shadow-[0_6px_12px_rgba(37,211,102,0.24)] transition-all duration-300 ease-out group-hover:drop-shadow-[0_10px_20px_rgba(37,211,102,0.48)]"
+                      viewBox="0 0 32 32"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        className="social-wa-bg"
+                        fill="#25D366"
+                        d="M16 2.5C8.55 2.5 2.5 8.55 2.5 16c0 2.48.67 4.8 1.84 6.8L2.6 29.4l6.78-1.72A13.44 13.44 0 0 0 16 29.5c7.45 0 13.5-6.05 13.5-13.5S23.45 2.5 16 2.5z"
+                      />
+                      <path
+                        className="social-wa-bg"
+                        fill="#FFFFFF"
+                        fillRule="evenodd"
+                        clipRule="evenodd"
+                        d="M16 4.7C9.76 4.7 4.7 9.76 4.7 16c0 2.18.62 4.22 1.7 5.95l-1.12 4.08 4.18-1.1A11.24 11.24 0 0 0 16 27.3c6.24 0 11.3-5.06 11.3-11.3S22.24 4.7 16 4.7zm0 21.1a9.76 9.76 0 0 1-5-1.37l-.36-.21-3.71.97.99-3.62-.23-.37A9.77 9.77 0 0 1 6.2 16c0-5.41 4.39-9.8 9.8-9.8s9.8 4.39 9.8 9.8-4.39 9.8-9.8 9.8z"
+                      />
+                      <path
+                        className="social-wa-handset"
+                        fill="#FFFFFF"
+                        d="M21.37 18.43c-.29-.15-1.74-.86-2.01-.96-.27-.1-.47-.15-.66.15-.2.29-.76.96-.93 1.15-.17.2-.34.22-.64.07-.29-.15-1.24-.46-2.37-1.46-.87-.78-1.46-1.74-1.64-2.03-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.51-.07-.15-.66-1.6-.91-2.19-.24-.58-.48-.5-.66-.51h-.56c-.2 0-.51.07-.78.37-.27.29-1.03 1-1.03 2.45s1.05 2.84 1.2 3.04c.15.2 2.07 3.16 5.02 4.43.7.3 1.25.48 1.67.62.7.22 1.34.19 1.85.12.56-.08 1.74-.71 1.98-1.4.25-.69.25-1.28.17-1.4-.07-.12-.27-.2-.56-.34z"
+                      />
+                    </svg>
+                  </span>
+                </MagneticButton>
+
+                {/* Telegram - Official Blue with independent tilting/gliding paper plane */}
+                <MagneticButton
+                  as="a"
+                  href="https://t.me/+FV7h_3sjyocyMGFl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Telegram Channel"
+                  title="Telegram"
+                  className="social-link inline-flex items-center justify-center bg-transparent p-1.5 rounded-full opacity-90 hover:opacity-100 transition-opacity duration-300 group"
+                >
+                  <span className="social-icon-outer-tg inline-flex items-center justify-center">
+                    <svg
+                      className="w-11 h-11 md:w-14 md:h-14 drop-shadow-[0_6px_12px_rgba(42,171,238,0.24)] transition-all duration-300 ease-out group-hover:drop-shadow-[0_10px_20px_rgba(42,171,238,0.48)]"
+                      viewBox="0 0 32 32"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <circle cx="16" cy="16" r="14" fill="#2AABEE" />
+                      <path
+                        className="social-tg-plane"
+                        fill="#FFFFFF"
+                        d="M22.5 10.6l-2.3 11.1c-.2.8-.6 1-1.3.6l-3.6-2.7-1.7 1.7c-.2.2-.4.3-.7.3l.3-3.7 6.8-6.1c.3-.3-.1-.4-.5-.2l-8.4 5.3-3.6-1.1c-.8-.2-.8-.8.2-1.2l14-5.4c.6-.2 1.2.2 1 1.1z"
+                      />
+                    </svg>
+                  </span>
+                </MagneticButton>
+
               </div>
             </div>
           </div>
 
           {/* 3. Bottom Bar / Credits */}
-          <div className="relative z-20 w-full pb-6 px-6 md:px-12 flex items-center justify-between">
+          <div className="relative z-20 w-full pt-2 pb-6 px-6 md:px-12 flex items-center justify-between">
             {/* Left Spacer so center copyright is truly centered */}
             <div className="w-13 h-13 md:w-14 md:h-14 hidden sm:block pointer-events-none" />
 
