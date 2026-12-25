@@ -263,6 +263,130 @@ const STYLES = `
     transform: none !important;
   }
 }
+
+/* Mobile-only (<640px) one-screen 100dvh composition; desktop/tablet untouched */
+@media (max-width: 639px) {
+  .vitbit-marquee {
+    top: calc(1.75rem + env(safe-area-inset-top, 0px));
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+  }
+
+  .vitbit-hero-content {
+    padding-top: clamp(4.75rem, 11dvh, 6.25rem);
+    padding-bottom: 0.25rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .vitbit-headline {
+    font-size: clamp(1.625rem, 7.2vw, 2.125rem);
+    line-height: 1.15;
+    min-height: 2.35em;
+    margin-bottom: clamp(0.625rem, 1.8dvh, 1.125rem);
+  }
+
+  .vitbit-subtitle {
+    font-size: clamp(0.8125rem, 3.4vw, 0.9375rem);
+    margin-bottom: clamp(0.75rem, 2dvh, 1.125rem);
+  }
+
+  .vitbit-download-wrap {
+    margin-bottom: clamp(0.875rem, 2.2dvh, 1.25rem);
+  }
+
+  .vitbit-download-btn {
+    padding: 0.8125rem 1.75rem;
+    font-size: 0.9375rem;
+  }
+
+  .vitbit-pills-group {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    justify-content: center;
+    gap: 0.625rem 0.625rem;
+    margin-bottom: clamp(0.875rem, 2.4dvh, 1.375rem);
+  }
+
+  .vitbit-pills-group > :nth-child(3) {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  .vitbit-pill-btn {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.78125rem;
+    white-space: nowrap;
+  }
+
+  .vitbit-social-row {
+    height: 40px;
+    gap: 1.5rem;
+  }
+
+  .vitbit-social-svg {
+    width: 2.375rem;
+    height: 2.375rem;
+  }
+
+  .vitbit-bottom-bar {
+    padding-top: 0.25rem;
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+    padding-left: max(1rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* Short-height Android viewports (e.g. 360x740 with browser chrome) */
+@media (max-width: 639px) and (max-height: 700px) {
+  .vitbit-marquee {
+    top: calc(1.25rem + env(safe-area-inset-top, 0px));
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .vitbit-hero-content {
+    padding-top: 4.25rem;
+  }
+
+  .vitbit-headline {
+    font-size: clamp(1.45rem, 6.6vw, 1.85rem);
+    min-height: 2.2em;
+    margin-bottom: 0.5rem;
+  }
+
+  .vitbit-subtitle {
+    margin-bottom: 0.625rem;
+  }
+
+  .vitbit-download-wrap {
+    margin-bottom: 0.75rem;
+  }
+
+  .vitbit-download-btn {
+    padding: 0.7rem 1.5rem;
+    font-size: 0.875rem;
+  }
+
+  .vitbit-pills-group {
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .vitbit-pill-btn {
+    padding: 0.55rem 1.125rem;
+    font-size: 0.75rem;
+  }
+
+  .vitbit-social-row {
+    height: 36px;
+  }
+
+  .vitbit-social-svg {
+    width: 2.125rem;
+    height: 2.125rem;
+  }
+}
 `;
 
 // -------------------------------------------------------------------------
@@ -456,6 +580,17 @@ export function CinematicFooter({
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const isAndroid =
+    typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent);
+
+  const supportDesktopUrl =
+    "https://mail.google.com/mail/?view=cm&fs=1&to=vitbit.helpdesk@gmail.com";
+
+  const supportAndroidIntentUrl =
+    "intent://compose?to=vitbit.helpdesk@gmail.com#Intent;scheme=mailto;package=com.google.android.gm;S.browser_fallback_url=" +
+    encodeURIComponent(supportDesktopUrl) +
+    ";end";
+
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: STYLES }} />
@@ -467,7 +602,7 @@ export function CinematicFooter({
       */}
       <div
         ref={wrapperRef}
-        className={hasCurtainAbove ? "relative h-screen w-full" : "relative min-h-screen w-full"}
+        className={hasCurtainAbove ? "relative h-[100dvh] w-full" : "relative min-h-[100dvh] w-full"}
         style={
           hasCurtainAbove
             ? { clipPath: "polygon(0% 0, 100% 0%, 100% 100%, 0 100%)" }
@@ -478,8 +613,8 @@ export function CinematicFooter({
         <footer
           className={
             hasCurtainAbove
-              ? "fixed bottom-0 left-0 flex h-screen w-full flex-col justify-between overflow-hidden bg-[#F4F7FB] text-[#0F172A] cinematic-footer-wrapper"
-              : "relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#F4F7FB] text-[#0F172A] cinematic-footer-wrapper"
+              ? "fixed bottom-0 left-0 flex h-[100dvh] w-full flex-col justify-between overflow-hidden bg-[#F4F7FB] text-[#0F172A] cinematic-footer-wrapper"
+              : "relative flex min-h-[100dvh] w-full flex-col justify-between overflow-hidden bg-[#F4F7FB] text-[#0F172A] cinematic-footer-wrapper"
           }
         >
 
@@ -501,7 +636,7 @@ export function CinematicFooter({
 
           {/* 1. Diagonal Sleek Marquee (Top of footer) */}
           <div
-            className="absolute top-14 md:top-18 -left-[5%] w-[110%] overflow-hidden bg-[#0F172A] py-3.5 md:py-4 z-10 shadow-xl"
+            className="vitbit-marquee absolute top-14 md:top-18 -left-[5%] w-[110%] overflow-hidden bg-[#0F172A] py-3.5 md:py-4 z-10 shadow-xl"
             style={{ transform: "rotate(-2.5deg)" }}
           >
             <div className="flex w-max animate-footer-scroll-marquee text-xs md:text-sm font-bold tracking-[0.25em] text-white uppercase">
@@ -512,13 +647,13 @@ export function CinematicFooter({
           </div>
 
           {/* 2. Main Center Content */}
-          <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pt-28 sm:pt-32 md:pt-36 pb-4 w-full max-w-5xl mx-auto">
+          <div className="vitbit-hero-content relative z-10 flex flex-1 flex-col items-center justify-center px-6 pt-28 sm:pt-32 md:pt-36 pb-4 w-full max-w-5xl mx-auto">
             {/* Ambient Light Aurora Glow - Centered behind heading & primary CTA */}
             <div className="footer-aurora animate-footer-breathe pointer-events-none" />
 
             <h2
               ref={headingRef}
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black text-[#0F172A] tracking-tight mb-[clamp(18px,2.2vw,32px)] text-center relative z-10 min-h-[2.4em] flex flex-col justify-center px-4"
+              className="vitbit-headline text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black text-[#0F172A] tracking-tight mb-[clamp(18px,2.2vw,32px)] text-center relative z-10 min-h-[2.4em] flex flex-col justify-center px-4"
             >
               <span className="inline-block max-w-full">
                 {displayText}
@@ -529,17 +664,17 @@ export function CinematicFooter({
             {/* Interactive Magnetic Pills Layout */}
             <div ref={linksRef} className="flex flex-col items-center w-full">
               {/* Subtitle above CTA */}
-              <p className="text-sm md:text-md font-bold tracking-wide text-[#52647A] text-center mb-[clamp(14px,1.5vw,20px)]">
+              <p className="vitbit-subtitle text-sm md:text-md font-bold tracking-wide text-[#52647A] text-center mb-[clamp(14px,1.5vw,20px)]">
                 All combined solutions in one single app
               </p>
 
               {/* Primary CTA (Download Android) */}
-              <div className="flex justify-center w-full mb-[clamp(18px,1.8vw,24px)]">
+              <div className="vitbit-download-wrap flex justify-center w-full mb-[clamp(18px,1.8vw,24px)]">
                 <MagneticButton
                   as="a"
                   href="https://github.com/18-abhishek/Vitbit-Download-page/releases/download/v1.0.0/vitbit-v1.0.0.apk"
                   download
-                  className="footer-primary-glass-pill px-9 py-4 md:px-12 md:py-4.5 rounded-full font-bold text-base md:text-lg flex items-center gap-3.5 group cursor-pointer"
+                  className="vitbit-download-btn footer-primary-glass-pill px-9 py-4 md:px-12 md:py-4.5 rounded-full font-bold text-base md:text-lg flex items-center gap-3.5 group cursor-pointer"
                 >
                   <svg className="w-6 h-6 text-white group-hover:scale-110 transition-transform duration-300" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0004.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0004.5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0222 3.503C15.5902 8.242 13.8533 7.85 12 7.85c-1.8533 0-3.5902.392-5.1369 1.1004L4.841 5.4475a.416.416 0 00-.5676-.1521.416.416 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3436-4.1021-2.6893-7.5743-6.1185-9.4396" />
@@ -549,12 +684,12 @@ export function CinematicFooter({
               </div>
 
               {/* Secondary Text Links */}
-              <div className="flex flex-wrap justify-center gap-3 md:gap-4 w-full mb-[clamp(16px,1.6vw,22px)]">
+              <div className="vitbit-pills-group flex flex-wrap justify-center gap-3 md:gap-4 w-full mb-[clamp(16px,1.6vw,22px)]">
                 <MagneticButton
                   as="button"
                   type="button"
                   onClick={onOpenPrivacy}
-                  className="footer-glass-pill px-7 py-3 md:px-8 md:py-3.5 rounded-full font-semibold text-xs md:text-sm cursor-pointer"
+                  className="vitbit-pill-btn footer-glass-pill px-7 py-3 md:px-8 md:py-3.5 rounded-full font-semibold text-xs md:text-sm cursor-pointer"
                 >
                   Privacy Policy
                 </MagneticButton>
@@ -562,17 +697,17 @@ export function CinematicFooter({
                   as="button"
                   type="button"
                   onClick={onOpenTerms}
-                  className="footer-glass-pill px-7 py-3 md:px-8 md:py-3.5 rounded-full font-semibold text-xs md:text-sm cursor-pointer"
+                  className="vitbit-pill-btn footer-glass-pill px-7 py-3 md:px-8 md:py-3.5 rounded-full font-semibold text-xs md:text-sm cursor-pointer"
                 >
                   Terms of Service
                 </MagneticButton>
                 <MagneticButton
                   as="a"
-                  href="https://mail.google.com/mail/?view=cm&fs=1&to=vitbit.helpdesk@gmail.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={isAndroid ? supportAndroidIntentUrl : supportDesktopUrl}
+                  target={isAndroid ? undefined : "_blank"}
+                  rel={isAndroid ? undefined : "noopener noreferrer"}
                   aria-label="Email VITBIT Support via Gmail"
-                  className="footer-glass-pill px-7 py-3 md:px-8 md:py-3.5 rounded-full font-semibold text-xs md:text-sm cursor-pointer inline-flex items-center gap-2 group"
+                  className="vitbit-pill-btn footer-glass-pill px-7 py-3 md:px-8 md:py-3.5 rounded-full font-semibold text-xs md:text-sm cursor-pointer inline-flex items-center gap-2 group"
                 >
                   <svg
                     className="w-4 h-4 md:w-4.5 md:h-4.5 shrink-0 transition-transform duration-300 group-hover:scale-110"
@@ -593,7 +728,7 @@ export function CinematicFooter({
               </div>
 
               {/* Social Links (WhatsApp + Telegram) */}
-              <div className="flex items-center justify-center gap-[clamp(22px,2.2vw,30px)] h-[44px] md:h-[46px]">
+              <div className="vitbit-social-row flex items-center justify-center gap-[clamp(22px,2.2vw,30px)] h-[44px] md:h-[46px]">
                 {/* WhatsApp - Official Green with independent handset + outer pulse */}
                 <MagneticButton
                   as="a"
@@ -606,7 +741,7 @@ export function CinematicFooter({
                 >
                   <span className="social-icon-outer-wa inline-flex items-center justify-center">
                     <svg
-                      className="w-11 h-11 md:w-14 md:h-14 drop-shadow-[0_6px_12px_rgba(37,211,102,0.24)] transition-all duration-300 ease-out group-hover:drop-shadow-[0_10px_20px_rgba(37,211,102,0.48)]"
+                      className="vitbit-social-svg w-11 h-11 md:w-14 md:h-14 drop-shadow-[0_6px_12px_rgba(37,211,102,0.24)] transition-all duration-300 ease-out group-hover:drop-shadow-[0_10px_20px_rgba(37,211,102,0.48)]"
                       viewBox="0 0 32 32"
                       fill="none"
                       aria-hidden="true"
@@ -644,7 +779,7 @@ export function CinematicFooter({
                 >
                   <span className="social-icon-outer-tg inline-flex items-center justify-center">
                     <svg
-                      className="w-11 h-11 md:w-14 md:h-14 drop-shadow-[0_6px_12px_rgba(42,171,238,0.24)] transition-all duration-300 ease-out group-hover:drop-shadow-[0_10px_20px_rgba(42,171,238,0.48)]"
+                      className="vitbit-social-svg w-11 h-11 md:w-14 md:h-14 drop-shadow-[0_6px_12px_rgba(42,171,238,0.24)] transition-all duration-300 ease-out group-hover:drop-shadow-[0_10px_20px_rgba(42,171,238,0.48)]"
                       viewBox="0 0 32 32"
                       fill="none"
                       aria-hidden="true"
@@ -664,9 +799,9 @@ export function CinematicFooter({
           </div>
 
           {/* 3. Bottom Bar / Credits */}
-          <div className="relative z-20 w-full pt-2 pb-6 px-6 md:px-12 flex items-center justify-between">
+          <div className="vitbit-bottom-bar relative z-20 w-full pt-2 pb-6 px-6 md:px-12 flex items-center justify-between gap-2">
             {/* Left Spacer so center copyright is truly centered */}
-            <div className="w-13 h-13 md:w-14 md:h-14 hidden sm:block pointer-events-none" />
+            <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 hidden sm:block pointer-events-none" />
 
             {/* Copyright */}
             <div className="text-[#52647A] text-[10px] md:text-xs font-semibold tracking-widest uppercase text-center flex-1">
@@ -677,10 +812,10 @@ export function CinematicFooter({
             <MagneticButton
               as="button"
               onClick={scrollToTop}
-              className="w-13 h-13 md:w-14 md:h-14 rounded-full footer-glass-pill flex items-center justify-center cursor-pointer group shrink-0"
+              className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full footer-glass-pill flex items-center justify-center cursor-pointer group shrink-0"
               aria-label="Back to top"
             >
-              <svg className="w-5 h-5 md:w-6 md:h-6 transform group-hover:-translate-y-1.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 transform group-hover:-translate-y-1.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
               </svg>
             </MagneticButton>

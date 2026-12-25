@@ -146,7 +146,7 @@ export function App() {
   const legalSections = activeLegalPage === "privacy" ? PRIVACY_SECTIONS : TERMS_SECTIONS;
 
   return (
-    <div className="relative w-full bg-[#F4F7FB] min-h-screen font-sans antialiased selection:bg-[#1E3453] selection:text-white overflow-x-hidden">
+    <div className="relative w-full bg-[#F4F7FB] min-h-[100dvh] font-sans antialiased selection:bg-[#1E3453] selection:text-white overflow-x-hidden">
       {/* Underlying Homepage: visible directly when no legal page is open, or behind the rising curtain on close */}
       {(activeLegalPage === null || isClosing) && (
         <div className={isClosing ? "fixed inset-0 z-0" : "relative z-0"}>
