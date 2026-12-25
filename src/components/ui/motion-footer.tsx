@@ -306,9 +306,13 @@ const STYLES = `
   .vitbit-hero-content {
     justify-content: center;
     padding-top: calc(4.25rem + env(safe-area-inset-top, 0px));
-    padding-bottom: clamp(3rem, 9dvh, 4.5rem);
+    padding-bottom: clamp(0.5rem, calc(9dvh - 2.5rem), 2rem);
     padding-left: 1rem;
     padding-right: 1rem;
+  }
+
+  .vitbit-cta-group {
+    padding-top: 2.5rem;
   }
 
   .vitbit-headline {
@@ -398,7 +402,11 @@ const STYLES = `
   .vitbit-hero-content {
     justify-content: center;
     padding-top: calc(3.75rem + env(safe-area-inset-top, 0px));
-    padding-bottom: 2.75rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .vitbit-cta-group {
+    padding-top: 2.25rem;
   }
 
   .vitbit-headline {
@@ -719,7 +727,7 @@ export function CinematicFooter({
             </h2>
 
             {/* Interactive Magnetic Pills Layout */}
-            <div ref={linksRef} className="flex flex-col items-center w-full">
+            <div ref={linksRef} className="vitbit-cta-group flex flex-col items-center w-full">
               {/* Subtitle above CTA */}
               <p className="vitbit-subtitle text-sm md:text-md font-bold tracking-wide text-[#52647A] text-center mb-[clamp(14px,1.5vw,20px)]">
                 All combined solutions in one single app
