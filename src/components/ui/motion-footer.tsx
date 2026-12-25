@@ -305,26 +305,26 @@ const STYLES = `
 
   .vitbit-hero-content {
     justify-content: center;
-    padding-top: calc(4.5rem + env(safe-area-inset-top, 0px));
-    padding-bottom: clamp(3.75rem, 11dvh, 5.5rem);
+    padding-top: calc(4.25rem + env(safe-area-inset-top, 0px));
+    padding-bottom: clamp(3rem, 9dvh, 4.5rem);
     padding-left: 1rem;
     padding-right: 1rem;
   }
 
   .vitbit-headline {
-    font-size: clamp(1.65rem, 7vw, 2.125rem);
-    line-height: 1.15;
-    min-height: 2.3em;
-    margin-bottom: clamp(0.5rem, 1.4dvh, 0.875rem);
+    font-size: clamp(2.5rem, 8.5vw, 3.5rem);
+    line-height: 1.08;
+    min-height: 2.25em;
+    margin-bottom: clamp(2rem, 4.2dvh, 2.5rem);
   }
 
   .vitbit-subtitle {
-    font-size: clamp(0.8125rem, 3.5vw, 0.9375rem);
-    margin-bottom: clamp(0.75rem, 1.8dvh, 1.125rem);
+    font-size: clamp(0.875rem, 3.6vw, 0.96875rem);
+    margin-bottom: clamp(1.5rem, 3.2dvh, 1.875rem);
   }
 
   .vitbit-download-wrap {
-    margin-bottom: clamp(0.75rem, 1.8dvh, 1.125rem);
+    margin-bottom: 1.5rem;
   }
 
   .vitbit-download-btn {
@@ -336,8 +336,8 @@ const STYLES = `
     display: grid;
     grid-template-columns: repeat(2, max-content);
     justify-content: center;
-    gap: 0.625rem 0.75rem;
-    margin-bottom: clamp(0.75rem, 1.8dvh, 1.125rem);
+    gap: 0.875rem 0.75rem;
+    margin-bottom: 1.375rem;
   }
 
   .vitbit-pills-group > :nth-child(3) {
@@ -397,22 +397,23 @@ const STYLES = `
 
   .vitbit-hero-content {
     justify-content: center;
-    padding-top: calc(4rem + env(safe-area-inset-top, 0px));
-    padding-bottom: 3.25rem;
+    padding-top: calc(3.75rem + env(safe-area-inset-top, 0px));
+    padding-bottom: 2.75rem;
   }
 
   .vitbit-headline {
-    font-size: clamp(1.5rem, 6.4vw, 1.875rem);
+    font-size: clamp(2.05rem, 7.6vw, 2.75rem);
+    line-height: 1.08;
     min-height: 2.2em;
-    margin-bottom: 0.45rem;
+    margin-bottom: 1.5rem;
   }
 
   .vitbit-subtitle {
-    margin-bottom: 0.65rem;
+    margin-bottom: 1.25rem;
   }
 
   .vitbit-download-wrap {
-    margin-bottom: 0.65rem;
+    margin-bottom: 1.125rem;
   }
 
   .vitbit-download-btn {
