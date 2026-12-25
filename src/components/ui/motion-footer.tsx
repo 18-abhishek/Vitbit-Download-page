@@ -318,7 +318,8 @@ const STYLES = `
   .vitbit-headline {
     font-size: clamp(2.5rem, 8.5vw, 3.5rem);
     line-height: 1.08;
-    min-height: 2.25em;
+    height: 3.36em;
+    min-height: 3.36em;
     margin-bottom: clamp(2rem, 4.2dvh, 2.5rem);
   }
 
@@ -412,7 +413,8 @@ const STYLES = `
   .vitbit-headline {
     font-size: clamp(2.05rem, 7.6vw, 2.75rem);
     line-height: 1.08;
-    min-height: 2.2em;
+    height: 3.36em;
+    min-height: 3.36em;
     margin-bottom: 1.5rem;
   }
 
