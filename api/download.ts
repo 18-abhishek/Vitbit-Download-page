@@ -179,8 +179,12 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       | { ok: false; status: number; error: string }
       | null = null;
 
-    // Route GET downloads through Control Center first so D1 download_events records the download
-    if (req.method !== "HEAD") {
+    const rangeHeader =
+      typeof req.headers.range === "string" ? req.headers.range.trim() : "";
+    const isInitialDownload = !rangeHeader || /^bytes=0-/i.test(rangeHeader);
+
+    // Route initial GET downloads through Control Center so D1 download_events records the download
+    if (req.method !== "HEAD" && isInitialDownload) {
       const cc = await resolveViaControlCenter();
       if (cc.ok) {
         resolved = cc;
@@ -202,10 +206,17 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     }
 
     const filename = buildApkFilename(resolved.data.tag);
+    const apkHeaders: Record<string, string> = {
+      "User-Agent": "vitbit-download-page",
+    };
+    if (rangeHeader && req.method !== "HEAD") {
+      apkHeaders.Range = rangeHeader;
+    }
+
     const apkRes = await fetch(resolved.data.apkUrl, {
       method: req.method === "HEAD" ? "HEAD" : "GET",
       redirect: "follow",
-      headers: { "User-Agent": "vitbit-download-page" },
+      headers: apkHeaders,
       signal: AbortSignal.timeout(STREAM_TIMEOUT_MS),
     });
 
@@ -217,6 +228,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
 
     res.setHeader("Content-Type", "application/vnd.android.package-archive");
     res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
+    res.setHeader("Accept-Ranges", "bytes");
     res.setHeader("Cache-Control", "no-store");
 
     const contentLength = apkRes.headers.get("content-length");
@@ -224,7 +236,12 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       res.setHeader("Content-Length", contentLength);
     }
 
-    res.status(200);
+    const contentRange = apkRes.headers.get("content-range");
+    if (contentRange) {
+      res.setHeader("Content-Range", contentRange);
+    }
+
+    res.status(apkRes.status === 206 ? 206 : 200);
 
     if (req.method === "HEAD" || !apkRes.body) {
       res.end();
