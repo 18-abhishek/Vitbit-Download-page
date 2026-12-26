@@ -29,6 +29,8 @@ const GITHUB_LATEST_API =
   "https://api.github.com/repos/bakaprince/vitbit-stable/releases/latest";
 const GITHUB_LATEST_WEB =
   "https://github.com/bakaprince/vitbit-stable/releases/latest";
+const CONTROL_CENTER_DOWNLOAD_URL =
+  "https://vitbit-control-center.vitbit-helpdesk.workers.dev/v1/public/download/latest?source=website";
 const API_TIMEOUT_MS = 8000;
 const STREAM_TIMEOUT_MS = 30000;
 
@@ -130,6 +132,40 @@ async function resolveLatestRelease(): Promise<
   };
 }
 
+async function resolveViaControlCenter(): Promise<
+  | { ok: true; data: ResolvedRelease }
+  | { ok: false; disabled: true; status: number; error: string }
+  | { ok: false; disabled: false }
+> {
+  try {
+    const ccRes = await fetch(CONTROL_CENTER_DOWNLOAD_URL, {
+      redirect: "manual",
+      headers: { "User-Agent": "vitbit-download-page" },
+      signal: AbortSignal.timeout(API_TIMEOUT_MS),
+    });
+
+    if (ccRes.status === 503) {
+      return {
+        ok: false,
+        disabled: true,
+        status: 503,
+        error: "APK downloads are temporarily paused for maintenance.",
+      };
+    }
+
+    const location = ccRes.headers.get("location");
+    if (ccRes.status >= 300 && ccRes.status < 400 && location) {
+      const tagMatch = location.match(/\/releases\/download\/([^/]+)\//);
+      const tag = tagMatch ? decodeURIComponent(tagMatch[1]) : "";
+      return { ok: true, data: { apkUrl: location, tag } };
+    }
+  } catch {
+    // Fail open to direct GitHub resolution if Control Center is unreachable
+  }
+
+  return { ok: false, disabled: false };
+}
+
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (req.method && req.method !== "GET" && req.method !== "HEAD") {
     res.setHeader("Allow", "GET, HEAD");
@@ -138,7 +174,27 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
 
   try {
-    const resolved = await resolveLatestRelease();
+    let resolved:
+      | { ok: true; data: ResolvedRelease }
+      | { ok: false; status: number; error: string }
+      | null = null;
+
+    // Route GET downloads through Control Center first so D1 download_events records the download
+    if (req.method !== "HEAD") {
+      const cc = await resolveViaControlCenter();
+      if (cc.ok) {
+        resolved = cc;
+      } else if (cc.disabled) {
+        res.setHeader("Cache-Control", "no-store");
+        res.status(cc.status).json({ error: cc.error });
+        return;
+      }
+    }
+
+    if (!resolved) {
+      resolved = await resolveLatestRelease();
+    }
+
     if (!resolved.ok) {
       res.setHeader("Cache-Control", "no-store");
       res.status(resolved.status).json({ error: resolved.error });
