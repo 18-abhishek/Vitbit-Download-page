@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { cn } from "@/lib/utils";
+import { trackApkDownloadClick } from "@/lib/analytics";
 
 // Register ScrollTrigger safely for React
 if (typeof window !== "undefined") {
@@ -742,6 +743,7 @@ export function CinematicFooter({
                   <MagneticButton
                     as="a"
                     href="/api/download"
+                    onClick={trackApkDownloadClick}
                     className="vitbit-download-btn footer-primary-glass-pill px-9 py-4 md:px-12 md:py-4.5 rounded-full font-bold text-base md:text-lg flex items-center gap-3.5 group cursor-pointer"
                   >
                     <svg className="w-6 h-6 text-white group-hover:scale-110 transition-transform duration-300" viewBox="0 0 24 24" fill="currentColor">

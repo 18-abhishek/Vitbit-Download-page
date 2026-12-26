@@ -243,6 +243,23 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
 
     res.status(apkRes.status === 206 ? 206 : 200);
 
+    if (req.method !== "HEAD" && isInitialDownload) {
+      const ua = typeof req.headers["user-agent"] === "string" ? req.headers["user-agent"] : "";
+      const device = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua)
+        ? "mobile"
+        : "desktop";
+      console.info(
+        JSON.stringify({
+          type: "vitbit_analytics",
+          event: "apk_download_initiated",
+          version: resolved.data.tag || "latest",
+          filename,
+          device,
+          ts: new Date().toISOString(),
+        })
+      );
+    }
+
     if (req.method === "HEAD" || !apkRes.body) {
       res.end();
       return;

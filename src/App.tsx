@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
+import { Analytics } from "@vercel/analytics/react";
 import { CinematicFooter } from "@/components/ui/motion-footer";
 
 type LegalPageType = "privacy" | "terms";
@@ -204,6 +205,7 @@ export function App() {
           </div>
         </main>
       )}
+      <Analytics />
     </div>
   );
 }
